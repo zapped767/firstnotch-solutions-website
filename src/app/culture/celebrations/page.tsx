@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import Navbar from "@/components/Navbar";
@@ -10,27 +11,50 @@ export const metadata: Metadata = {
     "Celebrations, cultural traditions and memorable moments at FirstNotch Solutions.",
 };
 
+// ======================================================
+// CELEBRATIONS — 15 CLOUDINARY IMAGES
+// ======================================================
+
 const images = [
-  "photo-1519167758481-83f550bb49b3",
-  "photo-1492684223066-81342ee5ff30",
-  "photo-1507501336603-6e31db2be093",
-  "photo-1513151233558-d860c5398176",
-  "photo-1527529482837-4698179dc6ce",
-  "photo-1530103862676-de8c9debad1d",
-  "photo-1464349153735-7db50ed83c84",
-  "photo-1472653431158-6364773b2a56",
-  "photo-1496024840928-4c417adf211d",
-  "photo-1519225421980-715cb0215aed",
-  "photo-1507501336603-6e31db2be093",
-  "photo-1519167758481-83f550bb49b3",
-  "photo-1513151233558-d860c5398176",
-  "photo-1492684223066-81342ee5ff30",
-  "photo-1527529482837-4698179dc6ce",
-].map((id, index) => ({
-  src: `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=85`,
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034644/01.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034644/02.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034645/03.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034645/04.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034648/05.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034650/06.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034646/07.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034647/08.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034651/09.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034650/10.Celebration.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034894/11.Celebrations.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034923/12.Celebrations.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034995/13.Celebrations.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796035035/14.Celebrations.jpg",
+
+  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796035065/15.Celebrations.jpg",
+
+].map((src, index) => ({
+  src,
   title: `Celebration ${String(index + 1).padStart(2, "0")}`,
   description: "Moments worth remembering.",
 }));
+
+// ======================================================
+// CELEBRATIONS PAGE
+// ======================================================
 
 export default function CelebrationsPage() {
   return (

@@ -169,7 +169,7 @@ body { background: var(--page); overflow-x: clip; }
 .daytake-feature p { max-width: 32ch; font-size: .82rem; line-height: 1.7; color: var(--muted); margin: 12px 0 0; }
 
 .daytake-library { position: relative; padding: 55px 0 28px; overflow: clip; background: var(--page); }
-.daytake-library-heading { text-align: center; margin-bottom: 28px; }
+.-heading { text-align: center; margin-bottom: 28px; }
 .daytake-library-heading p { margin: 14px 0 0; font-size: .91rem; color: var(--muted); }
 .daytake-gallery { --gallery-gap: 18px; --gallery-card: clamp(190px, 20vw, 270px); padding: 20px 0; overflow: clip; }
 .daytake-gallery-tilt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; rotate: 2deg; margin-inline: -30px; }
@@ -186,8 +186,9 @@ body { background: var(--page); overflow-x: clip; }
 .daytake-photo-badge { position: absolute; display: grid; place-items: center; border-radius: 50%; }
 .daytake-category-badge { top: 12px; left: 12px; width: 27px; height: 27px; color: #B12025; background: #fffdf9; }
 .daytake-category-badge svg { width: 13px; height: 13px; }
-.daytake-photo-caption { position: absolute; left: 14px; bottom: 13px; max-width: 70%; color: #fff; font-size: .72rem; font-weight: 700; opacity: 0; text-shadow: 0 2px 5px rgb(0 0 0 / .7); }
-.daytake-photo:hover .daytake-photo-caption, .daytake-photo:focus-visible .daytake-photo-caption { opacity: 1; }
+.daytake-photo-caption {
+  display: none !important;
+}.daytake-photo:hover .daytake-photo-caption, .daytake-photo:focus-visible .daytake-photo-caption { opacity: 1; }
 .daytake-gallery-footer { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .68rem; margin-top: 12px; }
 .daytake-motion-toggle { display: inline-flex; align-items: center; gap: 7px; min-width: 64px; min-height: 44px; border: 0; background: transparent; color: var(--muted); font-size: .68rem; }
 .daytake-motion-toggle:hover { color: var(--blue); }
@@ -251,12 +252,23 @@ body { background: var(--page); overflow-x: clip; }
 .daytake-people { padding: 40px 0 78px; text-align: center; overflow: clip; }
 .daytake-people h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); }
 .daytake-people > .daytake-wrap > p { font-size: .91rem; color: var(--muted); margin: 18px 0 0; }
-.daytake-portrait-field { width: min(1120px, 100%); position: relative; isolation: isolate; margin: 20px auto 6px; height: 390px; }
-.daytake-portrait-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+.daytake-portrait-field {
+  width: min(900px, 100%);
+  position: relative;
+  isolation: isolate;
+  margin: 20px auto 6px;
+  height: 320px;
+}.daytake-portrait-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
 .daytake-portrait-trace { fill: none; stroke: color-mix(in srgb, var(--blue) 30%, var(--page)); stroke-width: 1.5; }
 .daytake-portrait-line-phone { display: none; }
-.daytake-creators { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; }
-.daytake-creator-arrival { padding-top: 88px; }
+.daytake-creators {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+}.daytake-creator-arrival { padding-top: 88px; }
 .daytake-creator-arrival:nth-child(1) { padding-top: 118px; }
 .daytake-creator-arrival:nth-child(2) { padding-top: 40px; }
 .daytake-creator-arrival:nth-child(3) { padding-top: 138px; }
@@ -392,8 +404,11 @@ body { background: var(--page); overflow-x: clip; }
   .daytake-people { padding: 50px 0 40px; }
   .daytake-people h2 { font-size: 2.2rem; }
   .daytake-people > .daytake-wrap > p { font-size: .8rem; margin-top: 14px; }
-  .daytake-portrait-field { width: min(420px, 100%); height: 530px; margin-top: 20px; }
-  .daytake-portrait-line-wide { display: none; }
+.daytake-portrait-field {
+  width: min(420px, 100%);
+  height: 460px;
+  margin-top: 20px;
+}  .daytake-portrait-line-wide { display: none; }
   .daytake-portrait-line-phone { display: block; }
   .daytake-creators { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 225px; }
   .daytake-creator-arrival { padding-top: 24px; }
@@ -430,7 +445,7 @@ body { background: var(--page); overflow-x: clip; }
 
 type Category = "Festivals" | "Play" | "Team";
 
-const unsplash = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+
 
 const heroMosaicImages = [
   "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_600,c_limit/v1795783808/01.Chritmas.jpg",
@@ -447,29 +462,113 @@ const heroMosaicImages = [
   "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_600,c_limit/v1795783982/05.Chritmas.jpg",
 ];
 
+
 const events: { title: string; subtitle: string; category: Category; image: string }[] = [
-  { title: "Pongal", subtitle: "Gratitude & new beginnings", category: "Festivals", image: unsplash("photo-1604608672516-f1b9b1d37076") },
-  { title: "Deepavali", subtitle: "Light & togetherness", category: "Festivals", image: unsplash("photo-1604423488919-1e8e0f4c4d45") },
-  { title: "Vesak", subtitle: "Reflection & compassion", category: "Festivals", image: unsplash("photo-1561361513-2d000a50f0dc") },
-  { title: "Halloween", subtitle: "Creativity & fun", category: "Festivals", image: unsplash("photo-1508361001413-7a9dca21d08a") },
-  { title: "Cricket Day", subtitle: "One team. One game.", category: "Play", image: unsplash("photo-1531415074968-036ba1b575da") },
-  { title: "Carrom Day", subtitle: "Focus. Competition. Connection.", category: "Play", image: unsplash("photo-1606092195730-5d7b9af1efc5") },
-  { title: "Team Moments", subtitle: "Better together", category: "Team", image: unsplash("photo-1521737711867-e3b97375f902") },
-  { title: "Office Life", subtitle: "Where ideas meet", category: "Team", image: unsplash("photo-1497366811353-6870744d04b2") },
-  { title: "Team Day", subtitle: "People beyond projects", category: "Team", image: unsplash("photo-1517245386807-bb43f82c33c4") },
-  { title: "Celebrations", subtitle: "Moments worth remembering", category: "Team", image: unsplash("photo-1519167758481-83f550bb49b3") },
-  { title: "Teamwork", subtitle: "Different strengths. One goal.", category: "Team", image: unsplash("photo-1556761175-b413da4baf72") },
-  { title: "Learning Together", subtitle: "Share. Learn. Grow.", category: "Team", image: unsplash("photo-1522071820081-009f0129c71c") },
-  { title: "Good Times", subtitle: "Work with personality", category: "Team", image: unsplash("photo-1511632765486-a01980e01a18") },
-  { title: "Our People", subtitle: "The heart of FirstNotch", category: "Team", image: unsplash("photo-1529156069898-49953e39b3ac") },
-  { title: "Together", subtitle: "More than colleagues", category: "Team", image: unsplash("photo-1527529482837-4698179dc6ce") },
+  {
+    title: "Pongal",
+    subtitle: "Gratitude & new beginnings",
+    category: "Festivals",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030062/01.Event.jpg",
+  },
+  {
+    title: "Deepavali",
+    subtitle: "Light & togetherness",
+    category: "Festivals",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030064/02.Event.jpg",
+  },
+  {
+    title: "Vesak",
+    subtitle: "Reflection & compassion",
+    category: "Festivals",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030065/03.Event.jpg",
+  },
+  {
+    title: "Halloween",
+    subtitle: "Creativity & fun",
+    category: "Festivals",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030066/04.Event.jpg",
+  },
+  {
+    title: "Office Day",
+    subtitle: "One team. One game.",
+    category: "Play",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030067/05.Event.jpg",
+  },
+  {
+    title: "New Year Celebrations",
+    subtitle: "Focus. Competition. Connection.",
+    category: "Play",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030068/06.Event.jpg",
+  },
+  {
+    title: "Team Moments",
+    subtitle: "Better together",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030069/07.Event.jpg",
+  },
+  {
+    title: "Office Life",
+    subtitle: "Where ideas meet",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030070/08.Event.jpg",
+  },
+  {
+    title: "Team Day",
+    subtitle: "People beyond projects",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030058/09.Event.jpg",
+  },
+  {
+    title: "Celebrations",
+    subtitle: "Moments worth remembering",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030059/10.Event.jpg",
+  },
+  {
+    title: "Teamwork",
+    subtitle: "Different strengths. One goal.",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030064/11.Event.jpg",
+  },
+  {
+    title: "Learning Together",
+    subtitle: "Share. Learn. Grow.",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030059/12.Event.jpg",
+  },
+  {
+    title: "Good Times",
+    subtitle: "Work with personality",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030060/13.Event.jpg",
+  },
+  {
+    title: "Our People",
+    subtitle: "The heart of FirstNotch",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030061/14.Event.jpg",
+  },
+  {
+    title: "Together",
+    subtitle: "More than colleagues",
+    category: "Team",
+    image: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_900,c_limit/v1796030062/15.Event.jpg",
+  },
 ];
 
-const categoryIcons = { Festivals: Sparkles, Play: Trophy, Team: Users };
 
+const categoryIcons = { Festivals: Sparkles, Play: Trophy, Team: Users };
 const waves = [
-  { layout: "wide", box: "0 0 1120 390", path: "M -20 190 C 60 190 66 134 140 134 S 300 234 420 234 S 582 114 700 114 S 864 214 980 214 S 1080 170 1140 170" },
-  { layout: "phone", box: "0 0 400 560", path: "M -16 150 C 35 150 45 110 100 110 S 245 175 300 175 C 425 175 420 390 300 390 S 155 335 100 335 C 10 335 -5 470 50 520" },
+  {
+    layout: "wide",
+    box: "0 0 900 320",
+    path: "M -20 190 C 40 190 60 190 112 190 S 225 110 337 110 S 450 210 562 210 S 675 90 787 90 S 870 140 920 140",
+  },
+  {
+    layout: "phone",
+    box: "0 0 400 460",
+    path: "M -16 120 C 35 120 45 100 100 100 S 245 160 300 160 C 425 160 420 360 300 360 S 155 300 100 300 C 40 300 10 380 -16 380",
+  },
 ];
 const waveform = [5, 11, 18, 9, 22, 15, 8, 24, 30, 16, 23, 11, 20, 28, 16, 9, 21, 32, 19, 25, 14, 7, 15, 23, 12, 29, 18, 8, 20, 13, 6, 11];
 
@@ -518,25 +617,6 @@ const creators = [
     tilt: -7,
     href: "/culture/teamwork",
   },
-
-  {
-    photo: photos[13],
-    name: "Our People",
-    specialty: "The heart of FirstNotch",
-    color: "lavender",
-    tilt: -8,
-    href: "/culture/our-people",
-  },
-
-  {
-    photo: photos[8],
-    name: "Team Day",
-    specialty: "People beyond projects",
-    color: "pink",
-    tilt: 6,
-    href: "/culture/team-day",
-  },
-
   {
     photo: photos[9],
     name: "Celebrations",
@@ -545,23 +625,21 @@ const creators = [
     tilt: -5,
     href: "/culture/celebrations",
   },
-
+{
+  photo: photos[8],
+  name: "Learning",
+  specialty: "Share knowledge. Grow together.",
+  color: "yellow",
+  tilt: 8,
+  href: "/culture/learning",
+},
   {
-    photo: photos[14],
-    name: "Together",
-    specialty: "More than colleagues",
-    color: "yellow",
-    tilt: 8,
-    href: "/culture/together",
-  },
-
-  {
-    photo: photos[11],
-    name: "Learning",
-    specialty: "Share. Learn. Grow.",
-    color: "pink",
-    tilt: 7,
-    href: "/culture/learning",
+    photo: photos[13],
+    name: "Our People",
+    specialty: "The heart of FirstNotch",
+    color: "lavender",
+    tilt: -8,
+    href: "/culture/our-people",
   },
 ];
 
@@ -697,9 +775,9 @@ const creators = [
           { drawSVG: "100%", duration: 1.65, ease: "none" }, .12);
 
       select(".daytake-creator-arrival").forEach((item: HTMLElement, index: number) => {
-        const inner = index >= 1 && index <= 4;
-        const side = index < 3 ? -1 : 1;
-        const at = inner ? .18 + index * .07 : 1.0 + (index === 5 ? .08 : 0);
+       const inner = index >= 1 && index <= 2;
+const side = index < 2 ? -1 : 1;
+const at = inner ? .18 + index * .07 : 1.0 + (index === 3 ? .08 : 0);
         const plate = item.querySelector(".daytake-creator-backplate");
         const avatar = item.querySelector(".daytake-creator-avatar");
         const body = item.querySelector(".daytake-creator-body");
@@ -927,11 +1005,7 @@ const creators = [
                     onError={e => { e.currentTarget.style.display = "none"; }} />
                 </div>
               </div>
-              <div className="daytake-editorial-toolbar" role="group" aria-label="Featured photo tools">
-                <button aria-label="Show full photo" aria-pressed={fullFrame} onClick={() => setFullFrame(value => !value)}><Crop aria-hidden="true" /></button>
-                <button aria-label={saved ? "Unsave featured photo" : "Save featured photo"} aria-pressed={saved} onClick={() => setSaved(value => !value)}>{saved ? <Check aria-hidden="true" /> : <Heart aria-hidden="true" />}</button>
-                <a href={editorial.src} download="firstnotch-learning-together.jpg" aria-label="Download featured photo"><Download aria-hidden="true" /></a>
-              </div>
+             
               <div className="daytake-audio" aria-label="Learning Together: Share. Learn. Grow.">
                 <div className="daytake-waveform" aria-hidden="true">{waveform.map((height, index) => <i key={index} style={{ height }} />)}</div>
                 <div className="daytake-audio-meta"><span>Learning Together</span><span>Share. Learn. Grow.</span></div>
@@ -958,7 +1032,7 @@ const creators = [
             <p>Great work and good memories can exist in the same place. From Pongal to cricket day, these moments help relationships grow beyond project meetings.</p>
             <div className="daytake-editorial-actions">
               <Link className="daytake-primary" href="/work-with-us">Work With Us <ArrowRight aria-hidden="true" /></Link>
-              <a className="daytake-watch" href="#library"><span><ArrowUpRight aria-hidden="true" /></span>See Pongal</a>
+              
             </div>
             <div className="daytake-trust">
               <div className="daytake-trust-item"><BadgeCheck aria-hidden="true" /><span>Respect<br />the person</span></div>
@@ -1045,14 +1119,9 @@ const creators = [
     )
   )}
 </ul>
-          </div>
-          <Link className="daytake-text-link" href="/work-with-us">Work With Us <ArrowUpRight aria-hidden="true" /></Link>
+</div>
         </section>
       </main>
-
-      
-
-
     </div>
   );
 }

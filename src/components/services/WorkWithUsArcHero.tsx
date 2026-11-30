@@ -27,38 +27,37 @@ import {
    For production, download them and move them into:
    /public/images/work-with-us/arc/
 ========================================================= */
-
 const IMAGES = [
   {
-    src: "https://cdn.21st.dev/assets/mirror/8d/8d977413e33d13b57b479928aaca7fa615349b474571111cee15c6b4c34f2610.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042256/01.How-we-hire.jpg",
     alt: "FirstNotch workplace",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/ac/ac9898cfaa05a97dd2f761001df77089b2d5c9a7ef314334ed8a365066c85731.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042261/02.How-we-hire.jpg",
     alt: "FirstNotch team environment",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/43/43f7be43a5101374e8985553e60ae006fc2bbe0d0ec3bc63704dc63223ff751f.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042273/03.How-we-hire.jpg",
     alt: "FirstNotch career opportunity",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/46/469ae1c35478b9e73601eb794cea6c165f46272adedba602bc9f840297958d00.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042265/04.How-we-hire.jpg",
     alt: "FirstNotch people",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/43/43295ef5e54f2fb0feacfbea50a1ec931cd3e6035a639161d0f9cab2fd2c9883.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042269/05.How-we-hire.jpg",
     alt: "FirstNotch team",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/39/3976b74adfe9797661c579160d9d74c15796f22e8a95d403eb65fb862dfdf146.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042245/06.How-we-hire.jpg",
     alt: "FirstNotch work culture",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/57/57e96de163ac4590642aa7394a0f881da10ddfc0040f617a563c8e8b9d5e63e2.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042248/07.How-we-hire.jpg",
     alt: "FirstNotch career growth",
   },
   {
-    src: "https://cdn.21st.dev/assets/mirror/7e/7e50eacbe7a777eecd57647eba3689a92231910e98f09d767e09044fde890a18.jpg",
+    src: "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_800,c_limit/v1796042252/08.How-we-hire.jpg",
     alt: "FirstNotch opportunities",
   },
 ];
@@ -462,9 +461,11 @@ function Card({
         {/* IMAGE */}
 
         <img
-          src={item.src}
-          alt={item.alt}
-          draggable={false}
+  src={item.src}
+  alt={item.alt}
+  draggable={false}
+  loading="eager"
+  decoding="async"
           className="
             absolute
             inset-0

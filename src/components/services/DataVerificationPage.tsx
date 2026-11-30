@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -9,6 +8,7 @@ import {
 } from 'react';
 
 import Link from 'next/link';
+import VerificationSkyline from '@/components/effects/VerificationSkyline';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -693,14 +693,6 @@ export default function DataVerificationPage() {
   const rootRef =
     useRef<HTMLDivElement>(null);
 
-  const [heroApproved, setHeroApproved] =
-    useState(false);
-
-  const [heroVariant, setHeroVariant] =
-    useState<'duplicate' | 'address'>(
-      'duplicate'
-    );
-
   const [activeStage, setActiveStage] =
     useState(0);
 
@@ -1102,8 +1094,14 @@ export default function DataVerificationPage() {
           01 — HERO
       ================================================= */}
 
-      <section className="relative bg-white px-5 pb-24 pt-[150px] max-sm:pb-9 max-sm:pt-[94px] sm:px-8 lg:px-14 lg:pb-32 lg:pt-[180px]">
-        <div className="mx-auto grid max-w-[1420px] items-center gap-12 max-sm:gap-6 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
+      <section className="relative isolate overflow-hidden bg-white px-5 pb-24 pt-[150px] max-sm:pb-12 max-sm:pt-[94px] sm:px-8 lg:px-14 lg:pb-28 lg:pt-[170px]">
+        {/* faint dot grid, fading out toward the text */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(177,32,37,.12)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(70%_60%_at_75%_45%,#000,transparent)]"
+        />
+
+        <div className="mx-auto grid max-w-[1420px] items-center gap-12 max-sm:gap-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-14 xl:gap-20">
           {/* LEFT SIDE TEXT */}
 
           <div>
@@ -1118,7 +1116,7 @@ export default function DataVerificationPage() {
 
             {/* MASKED HEADING RISE */}
 
-            <h1 className="mt-5 max-w-[800px] text-[clamp(2.65rem,5vw,5.6rem)] max-sm:mt-3 max-sm:text-[clamp(1.85rem,7.6vw,2.35rem)] max-sm:leading-[1.13] font-semibold leading-[1.08] tracking-[-.065em]">
+            <h1 className="mt-5 max-w-[720px] text-[clamp(2.5rem,5.4vw,3.6rem)] font-semibold leading-[1.06] tracking-[-.055em] max-sm:mt-3 max-sm:text-[clamp(1.85rem,7.6vw,2.35rem)] max-sm:leading-[1.12] lg:text-[clamp(2.6rem,3.6vw,4.3rem)]">
               {[
                 'Duplicates and errors',
                 'found in your records,',
@@ -1200,167 +1198,61 @@ className="
                 <ArrowDown size={16} />
               </a>
             </div>
+
+            {/* TRUST ROW */}
+
+            <ul
+              data-dv-intro
+              className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#17191C]/10 pt-6 text-[12px] font-medium text-[#17191C]/70 max-sm:mt-6 max-sm:gap-x-4 max-sm:pt-4 max-sm:text-[10px]"
+            >
+              {[
+                { Icon: Check, label: '98% accuracy rate' },
+                { Icon: LockKeyhole, label: 'Nothing changes without approval' },
+                { Icon: History, label: 'Every change logged' },
+              ].map(({ Icon, label }) => (
+                <li key={label} className="inline-flex items-center gap-2">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-[#B12025]/[.08] text-[#B12025] max-sm:h-5 max-sm:w-5">
+                    <Icon size={13} strokeWidth={2.4} />
+                  </span>
+                  {label}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* ==========================================
-              HERO REVIEW DEMO
+              HERO — VERIFICATION SKYLINE (2D ⇄ 3D)
           ========================================== */}
 
-          <div className="min-w-0 rounded-[27px] border max-sm:rounded-[18px] max-sm:p-3 border-[#17191C]/10 bg-[#F4F4F5] p-4 shadow-[0_30px_85px_rgba(23,25,28,.08)] sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] font-bold uppercase tracking-[.15em] text-[#B12025]">
-                Review before changing
-              </span>
+          <div
+            data-dv-intro
+            className="relative min-w-0"
+          >
+            {/* soft brand glow behind the card */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-10 rounded-[48px] bg-[radial-gradient(60%_55%_at_65%_40%,rgba(177,32,37,.13),transparent_70%)] max-sm:-inset-x-2 max-sm:-inset-y-4"
+            />
 
-              <span className="rounded-full bg-white px-3 py-1 text-[10px] text-[#17191C]/60">
-                Example data
-              </span>
-            </div>
-
-            {/* CHANGE TYPE TOGGLE */}
-
-            <div className="mt-5 flex flex-wrap gap-2 max-sm:mt-3">
-              {(
-                [
-                  'duplicate',
-                  'address',
-                ] as const
-              ).map((variant) => (
-                <button
-                  key={variant}
-                  type="button"
-                  onClick={() => {
-                    setHeroVariant(variant);
-                    setHeroApproved(false);
-                  }}
-                  className={`rounded-full border px-4 py-2 text-[11px] font-semibold transition ${
-                    heroVariant === variant
-                      ? 'border-[#B12025] bg-[#B12025] text-white'
-                      : 'border-[#17191C]/10 bg-white text-[#17191C]'
-                  }`}
-                >
-                  {variant === 'duplicate'
-                    ? 'Duplicate record'
-                    : 'Address change'}
-                </button>
-              ))}
-            </div>
-
-            {/* TWO RECORD CARDS */}
-
-            <div className="mt-5 grid gap-3 max-sm:mt-3 max-sm:grid-cols-2 max-sm:gap-2 sm:grid-cols-2">
-              {[0, 1].map((i) => (
-                <div
-                  key={i}
-                  className={`rounded-[15px] border bg-white p-4 max-sm:p-3 transition-all duration-500 ${
-                    heroApproved && i === 1
-                      ? 'scale-[.95] border-[#17191C]/10 opacity-30'
-                      : 'border-[#17191C]/10'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <UserRoundCheck
-                      size={19}
-                      className="text-[#B12025]"
-                    />
-
-                    <span className="font-mono text-[10px] text-[#17191C]/40">
-                      REC-00{i + 1}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 text-[15px] font-semibold max-sm:mt-2 max-sm:text-[13px]">
-                    {heroVariant === 'duplicate'
-                      ? i === 0
-                        ? 'S. Perera'
-                        : 'Sam Perera'
-                      : 'Sam Perera'}
-                  </p>
-
-                  <p
-                    className={`mt-2 rounded-md p-2 text-[12px] ${
-                      i === 1
-                        ? 'bg-[#FFF1F1] text-[#B12025]'
-                        : 'bg-[#F4F4F5]'
-                    }`}
-                  >
-                    {heroVariant === 'duplicate'
-                      ? i === 0
-                        ? '12 Galle Rd'
-                        : '12 Galle Road'
-                      : i === 0
-                        ? '12 Galle Road'
-                        : '14 Galle Road'}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* APPROVAL STATUS */}
-
-            <div className="mt-4 rounded-[14px] border max-sm:mt-3 max-sm:p-3 border-[#B12025]/20 bg-white p-4">
-              <p className="flex items-center gap-2 text-[12px] font-semibold text-[#B12025]">
-                {heroApproved ? (
-                  <Check size={17} />
-                ) : (
-                  <Clock3 size={17} />
-                )}
-
-                {heroApproved
-                  ? 'Approved in demo'
-                  : 'Proposed change · awaiting approval'}
-              </p>
-
-              <p className="mt-2 text-[12px] leading-6 text-[#17191C]/65">
-                {heroApproved
-                  ? heroVariant === 'duplicate'
-                    ? 'Records merged in this example.'
-                    : 'Address changed in this example.'
-                  : heroVariant === 'duplicate'
-                    ? 'Potential duplicate found. No records changed yet.'
-                    : 'Address mismatch found. Your decision is required.'}
-              </p>
-            </div>
-
-            {/* DEMO CONTROLS */}
-
-            <div className="mt-4 flex flex-wrap gap-2 max-sm:mt-3 max-sm:flex-nowrap">
-              <button
-                type="button"
-                onClick={() =>
-                  setHeroApproved(true)
-                }
-                disabled={heroApproved}
-                className="rounded-full bg-[#B12025] px-5 py-3 text-[12px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45"
-              >
-                Approve example
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setHeroApproved(false)
-                }
-                className="rounded-full border border-[#B12025]/25 bg-white px-5 py-3 text-[12px] font-semibold text-[#B12025]"
-              >
-                Undo / reset
-              </button>
-            </div>
-
-            {heroApproved && (
-              <p
-                role="status"
-                className="mt-4 flex items-center gap-2 text-[11px] text-[#17191C]/65"
-              >
-                <History
-                  size={15}
-                  className="text-[#B12025]"
-                />
-
-                Change log: original and proposed
-                values recorded.
-              </p>
-            )}
+            <VerificationSkyline
+              eyebrow="Verification activity · illustrative data"
+              unit="record"
+              defaultView="3d"
+              footer={
+                <span className="inline-flex items-center gap-1.5">
+                  <LockKeyhole
+                    size={13}
+                    className="shrink-0 text-[#B12025]"
+                  />
+                  <span className="max-sm:hidden">
+                    Example figures only · nothing changes without your approval
+                  </span>
+                  <span className="sm:hidden">
+                    Example figures · your approval first
+                  </span>
+                </span>
+              }
+            />
           </div>
         </div>
       </section>
@@ -1371,19 +1263,19 @@ className="
 
       <section
   id="dv-included"
-  className="
-    scroll-mt-24
-    bg-[#B12025]
-    px-5
-    py-24
-    text-white
+className="
+  scroll-mt-24
+  bg-white
+  px-5
+  py-24
+  text-[#B12025]
 
-    max-sm:hidden
+  max-sm:hidden
 
-    sm:px-8
-    lg:px-14
-    lg:py-32
-  "
+  sm:px-8
+  lg:px-14
+  lg:py-32
+"
 >
         <div className="mx-auto max-w-[1420px]">
           <p
@@ -1410,11 +1302,11 @@ className="
            <div className="self-start max-sm:hidden lg:sticky lg:top-[115px]">
               <div className="rounded-[22px] border border-white/15 bg-[#ffffff] p-5 max-sm:rounded-[15px] max-sm:p-3 sm:p-7">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] text-white/65">
+                  <span className="font-mono text-[11px] font-semibold text-Black">
                     REVIEW QUEUE / PREVIEW
                   </span>
 
-                  <span className="rounded-full bg-[#B12025] px-3 py-1 text-[10px] font-bold">
+                  <span className="rounded-full bg-[#B12025] px-3 py-1 text-[10px] font-bold text-white">
                     {String(
                       activeStage + 1
                     ).padStart(2, '0')}{' '}
@@ -1433,7 +1325,7 @@ className="
                       return <Icon size={24} />;
                     })()}
 
-                    <span className="text-[11px] font-bold uppercase tracking-[.1em]">
+                    <span className="text-[11px] font-bold uppercase tracking-[.1em] text-white">
                       {features[activeStage].title}
                     </span>
                   </div>
@@ -1442,7 +1334,7 @@ className="
                     REC-021 · review requested
                   </p>
 
-                  <p className="mt-3 border-l-2 border-[#B12025] pl-3 text-[13px] leading-7">
+                  <p className="mt-3 border-l-2 border-[#B12025] pl-3 text-[13px] leading-7 text-white">
                     {features[activeStage].result}
                   </p>
 
@@ -1479,9 +1371,9 @@ className="
                   key={feature.title}
                   data-dv-pipeline
                   className={`relative min-h-[205px] rounded-[20px] border p-6 max-sm:min-h-[175px] max-sm:w-[82%] max-sm:min-w-[82%] max-sm:flex-none max-sm:snap-start max-sm:rounded-[15px] max-sm:p-4 transition-colors sm:p-8 ${
-                    activeStage === i
-                      ? 'border-[#E78185]/65 bg-white/10'
-                      : 'border-white/10 bg-white/[.035]'
+                   activeStage === i
+  ? 'border-[#B12025]/30 bg-[#E5E5E5]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.08)]'
+  : 'border-[#D1D5DB]/50 bg-[#F3F4F6]/70 backdrop-blur-lg'
                   }`}
                 >
                   <span
@@ -1504,11 +1396,11 @@ className="
                     />
                   </div>
 
-                  <h3 className="mt-5 text-[23px] font-semibold tracking-[-.04em] max-sm:mt-3 max-sm:text-[18px]">
+                  <h3 className="inline-block rounded-[8px] bg-[#B12025] px-4 py-2 text-[22px] font-semibold text-white max-sm:text-[16px]">
                     {feature.title}
                   </h3>
 
-                  <p className="mt-3 max-w-[580px] text-[14px] leading-[1.9] max-sm:mt-2 max-sm:text-[12px] max-sm:leading-[1.6] text-white/75">
+                  <p className="mt-3 max-w-[580px] text-[14px] leading-[1.9] text-[#B12025] max-sm:mt-2 max-sm:text-[12px] max-sm:leading-[1.6]">
                     {feature.text}
                   </p>
                 </li>
@@ -1637,8 +1529,8 @@ className="
 
           {/* LIVE SAMPLE COUNTERS */}
 
-          <div className="mt-5 grid grid-cols-2 gap-3 max-sm:gap-2 sm:grid-cols-4">
-            <div className="rounded-xl bg-[#F4F4F5] p-4 max-sm:p-3">
+<div className="mt-5 hidden grid-cols-4 gap-3 sm:grid">
+              <div className="rounded-xl bg-[#F4F4F5] p-4 max-sm:p-3">
               <p className="text-[26px] font-bold text-[#B12025] max-sm:text-[21px]">
                 8
               </p>
@@ -1648,9 +1540,9 @@ className="
             </div>
 
             <div className="rounded-xl bg-[#F4F4F5] p-4">
-              <p className="text-[26px] font-bold text-[#ffffff]">
-                {duplicateCount}
-              </p>
+              <p className="text-[26px] font-bold text-[#B12025]">
+  {duplicateCount}
+</p>
               <p className="text-[11px]">
                 Duplicates merged
               </p>
