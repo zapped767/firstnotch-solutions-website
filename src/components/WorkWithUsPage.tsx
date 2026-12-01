@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+
 import Footer from '@/components/FirstNotchFooter';
 import WorkWithUsArcHero from "../components/services/WorkWithUsArcHero";
 import {
@@ -375,7 +375,7 @@ export default function WorkWithUsPage() {
   }, []);
 
   // ====================================================
-  // GSAP + LENIS
+  // GSAP + NATIVE SCROLL
   // ====================================================
 
   useEffect(() => {
@@ -390,24 +390,6 @@ export default function WorkWithUsPage() {
     mm.add(
       '(prefers-reduced-motion: no-preference)',
       () => {
-        const lenis = new Lenis({
-          autoRaf: false,
-          lerp: 0.1,
-          smoothWheel: true,
-          anchors: { offset: -110 },
-        });
-
-        const tick = (time: number) => {
-          lenis.raf(time * 1000);
-        };
-
-        const sync = () => {
-          ScrollTrigger.update();
-        };
-
-        lenis.on('scroll', sync);
-        gsap.ticker.add(tick);
-
         const context = gsap.context(() => {
 
           // ============================================
@@ -424,6 +406,8 @@ export default function WorkWithUsPage() {
                   '[data-wu-word]'
                 );
 
+              if (!words.length) return;
+
               gsap.fromTo(
                 words,
                 {
@@ -438,7 +422,7 @@ export default function WorkWithUsPage() {
                     trigger: element,
                     start: 'top 88%',
                     end: 'bottom 50%',
-                    scrub: true,
+                   scrub: 0.8,
                   },
                 }
               );
@@ -448,23 +432,13 @@ export default function WorkWithUsPage() {
           // HERO HEADING RISE FROM BOTTOM
           // ============================================
 
-          gsap.fromTo(
-            root.querySelectorAll(
-              '[data-wu-rise]'
-            ),
-            {
-              yPercent: 110,
-              opacity: 0,
-            },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 1.1,
-              stagger: 0.075,
-              ease: 'power4.out',
-              delay: 0.12,
-            }
-          );
+          const heroWords = root.querySelectorAll<HTMLElement>('[data-wu-rise]');
+          if (heroWords.length > 0) {
+            gsap.fromTo(heroWords, { yPercent: 110, opacity: 0 }, {
+              yPercent: 0, opacity: 1, duration: 1.1,
+              stagger: 0.075, ease: 'power4.out', delay: 0.12,
+            });
+          }
 
           // ============================================
           // PARAGRAPHS AND CARDS FADE UP
@@ -560,9 +534,6 @@ export default function WorkWithUsPage() {
 
         return () => {
           context.revert();
-          lenis.off('scroll', sync);
-          gsap.ticker.remove(tick);
-          lenis.destroy();
         };
       }
     );

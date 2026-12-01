@@ -79,8 +79,10 @@ export default function WebsiteIntro() {
   // SESSION CHECK / AUTOPLAY / SCROLL LOCK
   // ====================================================
 
-  useEffect(() => {
-    let alreadyPlayed = false;
+ useEffect(() => {
+  if (!visible) return;
+
+  let alreadyPlayed = false;
 
     try {
       alreadyPlayed =
@@ -159,17 +161,9 @@ export default function WebsiteIntro() {
         handleKeyDown
       );
     };
-  }, [finishIntro]);
+}, [visible, finishIntro]);
 
-  // ====================================================
-  // UNLOCK SCROLL AFTER INTRO
-  // ====================================================
-
-  useEffect(() => {
-    if (!visible) {
-      notifyIntroComplete();
-    }
-  }, [visible]);
+  
 
   if (!visible) return null;
 

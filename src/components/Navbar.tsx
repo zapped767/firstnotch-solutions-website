@@ -564,7 +564,7 @@ export default function Navbar() {
             rounded-full bg-[#B12025] px-6 py-3.5
             text-[12px] font-semibold text-white
             transition hover:bg-[#981B20]
-            sm:inline-flex
+           min-[1440px]:inline-flex
           "
         >
           {COPY.cta}

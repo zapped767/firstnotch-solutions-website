@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
-import { CONTACT, COPY } from './content';
+import { COPY } from './content';
 
 // ======================================================
 // FIRSTNOTCH PREMIUM HALFTONE FOOTER
@@ -13,6 +13,7 @@ import { CONTACT, COPY } from './content';
 // ======================================================
 
 const FOOTER_SERVICES = [
+  { label: 'All Services', href: '/services' },
   {
     label: 'Customer Support',
     href: '/services/customer-support-outsourcing',
@@ -28,22 +29,17 @@ const FOOTER_SERVICES = [
 ];
 
 const COMPANY_LINKS = [
-  {
-    label: 'About us',
-    href: '/about',
-  },
-  {
-    label: 'How we hire',
-    href: '/how-we-hire',
-  },
-  {
-    label: 'Career',
-    href: '/work-with-us',
-  },
-  {
-    label: 'Resources',
-    href: '/#top',
-  },
+  { label: 'About Us', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'How We Hire', href: '/how-we-hire' },
+  { label: 'Culture', href: '/culture' },
+  { label: 'Work With Us', href: '/work-with-us' },
+];
+
+const SOCIAL_LINKS = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/firstnotch-solutions-pvt-ltd/home/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/firstnotchsolutionssl/' },
+  { label: 'Instagram', href: 'https://www.instagram.com/firstnotchsolutions/' },
 ];
 
 // Existing office Google Map
@@ -660,21 +656,18 @@ export default function FirstNotchFooter() {
                   text-white
                 "
               >
-                <a
-                  href={CONTACT.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    transition
-                    hover:text-white
-                    hover:underline
-                  "
-                >
-                  LinkedIn
-                </a>
-
-                <span>Facebook</span>
-                <span>Instagram</span>
+                {SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`FirstNotch Solutions on ${social.label}`}
+                    className="cursor-pointer text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                  >
+                    {social.label}
+                  </a>
+                ))}
               </div>
             </div>
           </div>
@@ -839,17 +832,18 @@ export default function FirstNotchFooter() {
               text-white
             "
           >
-            <a
-              href={CONTACT.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-            >
-              LinkedIn
-            </a>
-
-            <span>Facebook</span>
-            <span>Instagram</span>
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`FirstNotch Solutions on ${social.label}`}
+                className="cursor-pointer text-white underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              >
+                {social.label}
+              </a>
+            ))}
           </div>
         </div>
 

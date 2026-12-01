@@ -135,15 +135,17 @@ const CARDS =
 ========================================================= */
 
 const SPRING_CONFIG = {
-  stiffness: 40,
-  damping: 25,
-  mass: 0.5,
+  stiffness: 80,
+  damping: 22,
+  mass: 0.6,
 };
 
 const PROGRESS_SPRING = {
-  stiffness: 60,
-  damping: 20,
-  restDelta: 0.001,
+  stiffness: 85,
+  damping: 24,
+  mass: 0.8,
+  restDelta: 0.0001,
+  restSpeed: 0.001,
 };
 
 /* =========================================================
@@ -384,6 +386,8 @@ function Card({
         top-1/2
         cursor-pointer
         will-change-transform
+transform-gpu
+[backface-visibility:hidden]
       "
       style={{
         width: `${activeTarget.w}vw`,
@@ -412,8 +416,7 @@ function Card({
               transition:
                 SPRING_CONFIG,
 
-              boxShadow:
-                "0 25px 50px -12px rgba(0,0,0,.25)",
+              
             }
           : {
               scale: 0.75,
@@ -435,12 +438,10 @@ function Card({
           overflow-hidden
           rounded-[22px]
           bg-white
-          shadow-[0_20px_60px_rgba(23,25,28,.15)]
+         shadow-[0_12px_30px_rgba(23,25,28,.12)]
           ring-1
           ring-[#17191C]/10
-          transition-shadow
-          duration-500
-          hover:shadow-[0_30px_80px_rgba(23,25,28,.25)]
+         
         "
       >
         {/* CARD GRADIENT */}
@@ -568,16 +569,20 @@ export default function WorkWithUsArcHero() {
       [0, 1]
     );
 
-  useMotionValueEvent(
-    progress,
-    "change",
-    (value) => {
-      setSpread(
-        value > 0.95
-      );
-    }
-  );
+const spreadRef = useRef(false);
 
+useMotionValueEvent(
+  progress,
+  "change",
+  (value) => {
+    const nextSpread = value > 0.95;
+
+    if (spreadRef.current !== nextSpread) {
+      spreadRef.current = nextSpread;
+      setSpread(nextSpread);
+    }
+  }
+);
   /* =======================================================
      POINTER PARALLAX
   ======================================================= */
@@ -637,7 +642,8 @@ export default function WorkWithUsArcHero() {
       id="wu-top"
       className="
         relative
-        h-[280vh]
+       h-[280vh]
+md:h-[320vh]
         w-full
         bg-[#fff9f9]
         text-[#17191C]
@@ -688,7 +694,7 @@ export default function WorkWithUsArcHero() {
             -translate-y-1/2
             rounded-full
             bg-[#B12025]/[.055]
-            blur-[150px]
+           blur-[70px]
           "
           style={{
             scale: textScale,
