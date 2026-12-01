@@ -1,16 +1,16 @@
-import type {
-  Metadata,
-  Viewport,
-} from 'next';
+
+import type { Metadata, Viewport } from 'next';
 
 import type { ReactNode } from 'react';
 
 import { Poppins } from 'next/font/google';
 
 import ScrollReset from '@/components/ScrollReset';
+import WebsiteIntro from '@/components/WebsiteIntro';
+import FirstNotchAIChat from '@/components/ai-chat/FirstNotchAIChat';
 
 import './globals.css';
-import FirstNotchAIChat from '@/components/ai-chat/FirstNotchAIChat';
+
 // ======================================================
 // FIRSTNOTCH SOLUTIONS — GLOBAL FONT
 // ======================================================
@@ -136,8 +136,7 @@ export const metadata: Metadata = {
 
       follow: true,
 
-      'max-image-preview':
-        'large',
+      'max-image-preview': 'large',
 
       'max-snippet': -1,
 
@@ -158,8 +157,7 @@ export const metadata: Metadata = {
 
     title: SITE_TITLE,
 
-    description:
-      SITE_DESCRIPTION,
+    description: SITE_DESCRIPTION,
 
     url: SITE_URL,
   },
@@ -173,8 +171,7 @@ export const metadata: Metadata = {
 
     title: SITE_TITLE,
 
-    description:
-      SITE_DESCRIPTION,
+    description: SITE_DESCRIPTION,
   },
 
   formatDetection: {
@@ -203,60 +200,46 @@ export const viewport: Viewport = {
 // ======================================================
 
 const organizationSchema = {
-  '@context':
-    'https://schema.org',
+  '@context': 'https://schema.org',
 
-  '@type':
-    'Organization',
+  '@type': 'Organization',
 
-  '@id':
-    `${SITE_URL}/#organization`,
+  '@id': `${SITE_URL}/#organization`,
 
-  name:
-    'FirstNotch Solutions (Pvt) Ltd',
+  name: 'FirstNotch Solutions (Pvt) Ltd',
 
-  alternateName:
-    'FirstNotch Solutions',
+  alternateName: 'FirstNotch Solutions',
 
   url: SITE_URL,
 
   logo: {
-    '@type':
-      'ImageObject',
+    '@type': 'ImageObject',
 
-    url:
-      `${SITE_URL}/icon.png`,
+    url: `${SITE_URL}/icon.png`,
   },
 
   description:
     'A BPO company in Sri Lanka providing customer support, back office outsourcing and IT services.',
 
   address: {
-    '@type':
-      'PostalAddress',
+    '@type': 'PostalAddress',
 
     streetAddress:
       'No 1A, 1/1 R A De Mel Mawatha',
 
-    addressLocality:
-      'Colombo 4',
+    addressLocality: 'Colombo 4',
 
-    addressCountry:
-      'LK',
+    addressCountry: 'LK',
   },
 
   contactPoint: {
-    '@type':
-      'ContactPoint',
+    '@type': 'ContactPoint',
 
-    telephone:
-      '+94-77-222-1966',
+    telephone: '+94-77-222-1966',
 
-    email:
-      'info@firstnotch-solutions.com',
+    email: 'info@firstnotch-solutions.com',
 
-    contactType:
-      'sales',
+    contactType: 'sales',
 
     availableLanguage: [
       'English',
@@ -272,26 +255,20 @@ const organizationSchema = {
 // ======================================================
 
 const websiteSchema = {
-  '@context':
-    'https://schema.org',
+  '@context': 'https://schema.org',
 
-  '@type':
-    'WebSite',
+  '@type': 'WebSite',
 
-  '@id':
-    `${SITE_URL}/#website`,
+  '@id': `${SITE_URL}/#website`,
 
   url: SITE_URL,
 
-  name:
-    'FirstNotch Solutions',
+  name: 'FirstNotch Solutions',
 
-  alternateName:
-    'FirstNotch',
+  alternateName: 'FirstNotch',
 
   publisher: {
-    '@id':
-      `${SITE_URL}/#organization`,
+    '@id': `${SITE_URL}/#organization`,
   },
 };
 
@@ -305,8 +282,20 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en-GB">
-      <body
+   <html lang="en-GB">
+  <head>
+    <link
+      rel="preconnect"
+      href="https://res.cloudinary.com"
+    />
+
+    <link
+      rel="dns-prefetch"
+      href="https://res.cloudinary.com"
+    />
+  </head>
+
+  <body
         className={`${poppins.variable} ${poppins.className} m-0 antialiased`}
       >
         {/* ================================================
@@ -316,13 +305,9 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html:
-              JSON.stringify(
-                organizationSchema
-              ).replace(
-                /</g,
-                '\\u003c'
-              ),
+            __html: JSON.stringify(
+              organizationSchema
+            ).replace(/</g, '\\u003c'),
           }}
         />
 
@@ -333,13 +318,9 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html:
-              JSON.stringify(
-                websiteSchema
-              ).replace(
-                /</g,
-                '\\u003c'
-              ),
+            __html: JSON.stringify(
+              websiteSchema
+            ).replace(/</g, '\\u003c'),
           }}
         />
 
@@ -350,11 +331,28 @@ export default function RootLayout({
         <ScrollReset />
 
         {/* ================================================
+            RESPONSIVE FIRSTNOTCH INTRO VIDEO
+
+            Desktop / Laptop / Tablet : 16:9
+            Mobile                    : 9:16
+
+            Video selection is handled in WebsiteIntro.tsx.
+        ================================================= */}
+
+        <WebsiteIntro />
+
+        {/* ================================================
             WEBSITE CONTENT
         ================================================= */}
 
         {children}
+
+        {/* ================================================
+            FIRSTNOTCH AI CHAT
+        ================================================= */}
+
         <FirstNotchAIChat />
+
       </body>
     </html>
   );
