@@ -312,9 +312,9 @@ export function About() {
     max-md:blur-[90px]
   "
 />
-<div className="relative z-10 mx-auto grid max-w-[1424px] gap-6 sm:gap-12 lg:grid-cols-12 lg:gap-20">
+<div className="relative z-10 mx-auto grid max-w-[1520px] gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-10">
         {/* LEFT CONTENT */}
-        <div className="lg:col-span-5">
+       <div className="lg:col-span-4">
           <h2
             id="fns-about-title"
             className="text-[clamp(1.85rem,8vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-[clamp(2.5rem,4.6vw,4.5rem)]"
@@ -339,14 +339,14 @@ export function About() {
         </div>
 
         {/* RIGHT CONTENT */}
-        <div className="min-w-0 lg:col-span-7">
+       <div className="min-w-0 lg:col-span-8">
 
           {/* MOBILE VIEW — AUTO SIDE SCROLL */}
           <div className="md:hidden">
             <WhySriLankaMobileSlider />
           </div>
 
-         {/* DESKTOP VIEW — PREMIUM WHY FIRSTNOTCH CARDS */}
+{/* DESKTOP VIEW — STATIC WHY FIRSTNOTCH CARDS */}
 <div
   className="
     hidden
@@ -354,66 +354,35 @@ export function About() {
     md:grid-cols-3
     md:gap-4
     lg:gap-5
+    items-stretch
   "
 >
   {ADVANTAGES.map(([number, title, body]) => (
-   <article
-  key={number}
-  className="
-        group
+    <article
+      key={number}
+      className="
         relative
-       min-h-[220px]
+        flex
+        h-full
+        min-w-0
+        min-h-[260px]
+        flex-col
         overflow-hidden
         rounded-[22px]
         border
         border-black/[0.08]
         bg-white
-        p-7
-        shadow-[0_16px_50px_rgba(23,25,28,0.05)]
+        p-6
+        shadow-[0_8px_24px_rgba(23,25,28,0.04)]
 
-        transition-all
-        duration-500
-        ease-[cubic-bezier(0.22,1,0.36,1)]
+        lg:min-h-[280px]
+        lg:p-7
 
-        hover:-translate-y-[6px]
-        hover:border-[#B12025]/25
-        hover:shadow-[0_24px_70px_rgba(177,32,37,0.10)]
-
-      lg:min-h-[240px]
-        lg:p-8
+        xl:p-8
       "
     >
-      {/* RED HOVER GLOW */}
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -right-[80px]
-          -top-[80px]
-          h-[180px]
-          w-[180px]
-          rounded-full
-          bg-[#B12025]/0
-          blur-[60px]
-
-          transition-all
-          duration-500
-
-          group-hover:bg-[#B12025]/10
-        "
-      />
-
       {/* CARD TOP */}
-      <div
-        className="
-          relative
-          z-10
-          flex
-          items-center
-          justify-between
-        "
-      >
+      <div className="flex items-center justify-between">
         <span
           className="
             font-mono
@@ -432,120 +401,55 @@ export function About() {
             h-[8px]
             w-[8px]
             rounded-full
-            border
-            border-[#B12025]/30
-
-            transition-all
-            duration-500
-
-            group-hover:scale-[1.4]
-            group-hover:bg-[#B12025]
-            group-hover:shadow-[0_0_18px_rgba(177,32,37,.35)]
-          "
-        />
-      </div>
-
-      {/* TITLE */}
-      <div
-        className="
-          relative
-          z-10
-          mt-10
-
-          transition-transform
-          duration-500
-          ease-[cubic-bezier(0.22,1,0.36,1)]
-
-          group-hover:-translate-y-[8px]
-        "
-      >
-        <span
-          aria-hidden="true"
-          className="
-            mb-5
-            block
-            h-[3px]
-            w-7
             bg-[#B12025]
-
-            transition-all
-            duration-500
-
-            group-hover:w-12
           "
         />
-
-        <h3
-          className="
-            max-w-[320px]
-            text-[20px]
-            font-semibold
-            leading-[1.15]
-            tracking-[-0.035em]
-            text-[#17191C]
-
-            lg:text-[23px]
-          "
-        >
-          {title}
-        </h3>
       </div>
 
-      {/* DESCRIPTION — REVEALS ON HOVER */}
-      <div
-        className="
-          relative
-          z-10
-          grid
-          grid-rows-[0fr]
-          opacity-0
-          translate-y-4
-
-          transition-all
-          duration-500
-          ease-[cubic-bezier(0.22,1,0.36,1)]
-
-          group-hover:grid-rows-[1fr]
-          group-hover:translate-y-0
-          group-hover:opacity-100
-        "
-      >
-        <div className="overflow-hidden">
-          <p
-            className="
-              mt-5
-              max-w-[360px]
-              text-[12px]
-              font-light
-              leading-[1.8]
-              text-[#17191C]/65
-
-              lg:text-[13px]
-            "
-          >
-            {body}
-          </p>
-        </div>
-      </div>
-
-      {/* BOTTOM RED LINE */}
-      <div
+      {/* RED ACCENT LINE */}
+      <span
         aria-hidden="true"
         className="
-          absolute
-          bottom-0
-          left-0
-          h-[2px]
-          w-0
+          mb-5
+          mt-8
+          block
+          h-[3px]
+          w-[36px]
           bg-[#B12025]
-
-          transition-all
-          duration-500
-          ease-[cubic-bezier(0.22,1,0.36,1)]
-
-          group-hover:w-full
         "
       />
+
+      {/* TITLE — ALWAYS VISIBLE */}
+      <h3
+        className="
+          text-[18px]
+          font-semibold
+          leading-[1.2]
+          tracking-[-0.035em]
+          text-[#17191C]
+
+          lg:text-[21px]
+          xl:text-[23px]
+        "
+      >
+        {title}
+      </h3>
+
+      {/* DESCRIPTION — ALWAYS VISIBLE */}
+      <p
+        className="
+          mt-4
+          text-[12px]
+          font-normal
+          leading-[1.8]
+          text-[#17191C]/65
+
+          lg:text-[13px]
+          xl:text-[14px]
+        "
+      >
+        {body}
+      </p>
     </article>
   ))}
 </div>
