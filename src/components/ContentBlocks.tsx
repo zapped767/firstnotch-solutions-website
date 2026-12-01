@@ -63,9 +63,11 @@ export function About() {
     lg:px-14 lg:py-32
   "
 >
- {/* =====================================================
-    FIRSTNOTCH — ANIMATED RED MESH WAVE BACKGROUND
+
+{/* =====================================================
+    FIRSTNOTCH — LIGHTWEIGHT RED WAVE BACKGROUND
 ===================================================== */}
+
 <div
   aria-hidden="true"
   className="
@@ -74,68 +76,91 @@ export function About() {
     inset-0
     z-0
     overflow-hidden
+    bg-white
   "
 >
-  <svg
-    viewBox="0 0 1600 760"
-    preserveAspectRatio="none"
+  <div
     className="
+      fns-optimized-wave
       absolute
-      inset-0
-      h-full
-      w-full
-      opacity-[0.72]
+      -inset-x-[5%]
+      inset-y-0
     "
   >
-    <defs>
-      {/* FIRSTNOTCH RED */}
-      <linearGradient
-        id="fns-wave-red"
-        x1="0%"
-        y1="0%"
-        x2="100%"
-        y2="0%"
-      >
-       <stop offset="0%" stopColor="#B12025" stopOpacity="0.04" />
-<stop offset="15%" stopColor="#B12025" stopOpacity="0.55" />
-<stop offset="42%" stopColor="#B12025" stopOpacity="0.95" />
-<stop offset="58%" stopColor="#B12025" stopOpacity="1" />
-<stop offset="82%" stopColor="#B12025" stopOpacity="0.50" />
-<stop offset="100%" stopColor="#B12025" stopOpacity="0.04" />
-      </linearGradient>
-
-      {/* SILVER */}
-      <linearGradient
-        id="fns-wave-silver"
-        x1="0%"
-        y1="0%"
-        x2="100%"
-        y2="0%"
-      >
-        <stop offset="0%" stopColor="#D7D9DC" stopOpacity="0" />
-        <stop offset="25%" stopColor="#C7C9CC" stopOpacity="0.42" />
-        <stop offset="55%" stopColor="#E2E3E5" stopOpacity="0.55" />
-        <stop offset="80%" stopColor="#C7C9CC" stopOpacity="0.30" />
-        <stop offset="100%" stopColor="#D7D9DC" stopOpacity="0" />
-      </linearGradient>
-
-      {/* SOFT BLUR */}
-      <filter id="fns-wave-blur">
-        <feGaussianBlur stdDeviation="0.45" />
-      </filter>
-    </defs>
-
-    {/* ===============================
-        SILVER BACK WAVE
-    =============================== */}
-    <g
-      style={{
-        transformOrigin: "50% 50%",
-        animation: "fnsMeshFloatSilver 18s ease-in-out infinite alternate",
-      }}
+    <svg
+      viewBox="0 0 1600 760"
+      preserveAspectRatio="none"
+      className="
+        block
+        h-full
+        w-full
+        opacity-[0.65]
+      "
     >
-      {Array.from({ length: 32 }).map((_, index) => {
-        const offset = index * 7;
+      <defs>
+        <linearGradient
+          id="fns-light-wave-red"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="0%"
+        >
+          <stop
+            offset="0%"
+            stopColor="#B12025"
+            stopOpacity="0.02"
+          />
+
+          <stop
+            offset="35%"
+            stopColor="#B12025"
+            stopOpacity="0.65"
+          />
+
+          <stop
+            offset="60%"
+            stopColor="#B12025"
+            stopOpacity="0.85"
+          />
+
+          <stop
+            offset="100%"
+            stopColor="#B12025"
+            stopOpacity="0.08"
+          />
+        </linearGradient>
+
+        <linearGradient
+          id="fns-light-wave-silver"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="0%"
+        >
+          <stop
+            offset="0%"
+            stopColor="#D7D9DC"
+            stopOpacity="0.05"
+          />
+
+          <stop
+            offset="50%"
+            stopColor="#C7C9CC"
+            stopOpacity="0.5"
+          />
+
+          <stop
+            offset="100%"
+            stopColor="#D7D9DC"
+            stopOpacity="0.05"
+          />
+        </linearGradient>
+      </defs>
+
+      {/* SILVER WAVE */}
+
+      {Array.from({ length: 8 }).map((_, index) => {
+        const offset = index * 18;
 
         return (
           <path
@@ -151,26 +176,17 @@ export function About() {
                 1720 ${270 + offset}
             `}
             fill="none"
-            stroke="url(#fns-wave-silver)"
-            strokeWidth="1.1"
-            opacity={0.16 + index * 0.008}
+            stroke="url(#fns-light-wave-silver)"
+            strokeWidth="1.2"
+            opacity="0.4"
           />
         );
       })}
-    </g>
 
-    {/* ===============================
-        MAIN FIRSTNOTCH RED WAVE
-    =============================== */}
-    <g
-      filter="url(#fns-wave-blur)"
-      style={{
-        transformOrigin: "50% 50%",
-        animation: "fnsMeshFloatRed 13s ease-in-out infinite alternate",
-      }}
-    >
-      {Array.from({ length: 38 }).map((_, index) => {
-        const offset = index * 5.2;
+      {/* MAIN RED WAVE */}
+
+      {Array.from({ length: 12 }).map((_, index) => {
+        const offset = index * 15;
 
         return (
           <path
@@ -186,29 +202,21 @@ export function About() {
                 1750 ${320 + offset * 0.22}
             `}
             fill="none"
-            stroke="url(#fns-wave-red)"
-            strokeWidth="1.15"
-            opacity={0.22 + index * 0.012}
+            stroke="url(#fns-light-wave-red)"
+            strokeWidth="1.5"
+            opacity={0.18 + index * 0.025}
           />
         );
       })}
-    </g>
 
-    {/* ===============================
-        SECOND SOFT RED WAVE
-    =============================== */}
-    <g
-      style={{
-        transformOrigin: "50% 50%",
-        animation: "fnsMeshFloatRedReverse 21s ease-in-out infinite alternate",
-      }}
-    >
-      {Array.from({ length: 22 }).map((_, index) => {
-        const offset = index * 8;
+      {/* SOFT RED WAVE */}
+
+      {Array.from({ length: 4 }).map((_, index) => {
+        const offset = index * 24;
 
         return (
           <path
-            key={`red-soft-${index}`}
+            key={`soft-${index}`}
             d={`
               M -100 ${520 + offset}
               C 230 ${310 + offset},
@@ -221,97 +229,63 @@ export function About() {
             `}
             fill="none"
             stroke="#B12025"
-            strokeWidth="0.8"
-            opacity="0.055"
+            strokeWidth="1"
+            opacity="0.07"
           />
         );
       })}
-    </g>
-  </svg>
+    </svg>
+  </div>
 
-  {/* WHITE FADE — keeps text/cards readable */}
+  {/* LIGHTWEIGHT RED GLOW — NO BLUR FILTER */}
+
   <div
     className="
       absolute
       inset-0
-      bg-[radial-gradient(circle_at_50%_48%,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0.10)_38%,rgba(255,255,255,0.50)_100%)]
+      bg-[radial-gradient(ellipse_at_100%_55%,rgba(177,32,37,0.08)_0%,transparent_45%)]
+    "
+  />
+
+  {/* WHITE FADE */}
+
+  <div
+    className="
+      absolute
+      inset-0
+      bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0.45)_100%)]
     "
   />
 </div>
 
-{/* ANIMATION */}
 <style>{`
-  @keyframes fnsMeshFloatRed {
-    0% {
-      transform: translate3d(-35px, 15px, 0) scale(1.03);
-    }
+  .fns-optimized-wave {
+    animation: fnsOptimizedWaveFloat
+      24s ease-in-out infinite alternate;
 
-    50% {
-      transform: translate3d(30px, -18px, 0) scale(1.07);
+    will-change: transform;
+  }
+
+  @keyframes fnsOptimizedWaveFloat {
+    0% {
+      transform: translate3d(-15px, -8px, 0);
     }
 
     100% {
-      transform: translate3d(-10px, 25px, 0) scale(1.04);
+      transform: translate3d(15px, 8px, 0);
     }
   }
 
-  @keyframes fnsMeshFloatRedReverse {
-    0% {
-      transform: translate3d(35px, -15px, 0) scale(1.05);
-    }
-
-    50% {
-      transform: translate3d(-25px, 20px, 0) scale(1.08);
-    }
-
-    100% {
-      transform: translate3d(15px, -20px, 0) scale(1.04);
-    }
-  }
-
-  @keyframes fnsMeshFloatSilver {
-    0% {
-      transform: translate3d(-25px, -20px, 0) scale(1.05);
-    }
-
-    50% {
-      transform: translate3d(35px, 15px, 0) scale(1.08);
-    }
-
-    100% {
-      transform: translate3d(-5px, 30px, 0) scale(1.04);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [style*="fnsMeshFloat"] {
-      animation: none !important;
+  @media (max-width: 767px),
+         (prefers-reduced-motion: reduce) {
+    .fns-optimized-wave {
+      animation: none;
+      will-change: auto;
+      transform: none;
     }
   }
 `}</style>
 
-{/* RIGHT FIRSTNOTCH RED BLUR CIRCLE */}
-<div
-  aria-hidden="true"
-  className="
-    pointer-events-none
-    absolute
-    right-[-170px]
-    top-[52%]
-    z-0
-    h-[340px]
-    w-[340px]
-    -translate-y-1/2
-    rounded-full
-    bg-[#B12025]/18
-    blur-[120px]
-
-    max-md:right-[-120px]
-    max-md:h-[240px]
-    max-md:w-[240px]
-    max-md:blur-[90px]
-  "
-/>
 <div className="relative z-10 mx-auto grid max-w-[1520px] gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-10">
         {/* LEFT CONTENT */}
        <div className="lg:col-span-4">
@@ -319,13 +293,12 @@ export function About() {
             id="fns-about-title"
             className="text-[clamp(1.85rem,8vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.055em] sm:text-[clamp(2.5rem,4.6vw,4.5rem)]"
           >
-            <ScrollWords text={COPY.aboutTitle} />
+          {COPY.aboutTitle}
           </h2>
 
           <p
-            data-fns-reveal
-            className="mt-3 text-[12px] font-light leading-[1.6] text-black/60 sm:mt-6 sm:text-sm sm:leading-[1.7]"
-          >
+  className="mt-3 text-[12px] font-light leading-[1.6] text-black/60 sm:mt-6 sm:text-sm sm:leading-[1.7]"
+>
             {COPY.about}
           </p>
 
