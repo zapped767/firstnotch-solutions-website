@@ -235,7 +235,9 @@ body { background: var(--page); overflow-x: clip; }
 .daytake-mini-image i { position: absolute; display: grid; place-items: center; width: 23px; height: 23px; right: -10px; top: 2px; border-radius: 50%; color: #fff; background: #ec7159; }
 .daytake-mini-image svg { width: 9px; height: 9px; }
 .daytake-editorial-figure figcaption { margin: 12px 7% 0; font-size: .62rem; color: var(--muted); }
-.daytake-editorial-content { position: relative; z-index: 1; }
+.daytake-editorial-figure figcaption {
+  margin-top: 30px;
+}.daytake-editorial-content { position: relative; z-index: 1; }
 .daytake-editorial-content h2 { font-size: clamp(2rem, 3.55vw, 3.5rem); line-height: 1.13; }
 .daytake-editorial-content > p { max-width: 38ch; margin: 22px 0 28px; font-size: .9rem; line-height: 1.7; color: var(--muted); }
 .daytake-editorial-actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
@@ -411,8 +413,15 @@ body { background: var(--page); overflow-x: clip; }
 }  .daytake-portrait-line-wide { display: none; }
   .daytake-portrait-line-phone { display: block; }
   .daytake-creators { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 225px; }
-  .daytake-creator-arrival { padding-top: 24px; }
-  .daytake-creator-arrival:nth-child(2) { padding-top: 80px; }
+.daytake-creator-arrival { padding-top: 24px; }
+
+.daytake-creator-arrival:nth-child(1) {
+  padding-top: 65px;
+}
+
+.daytake-creator-arrival:nth-child(2) {
+  padding-top: 80px;
+}
   .daytake-creator-arrival:nth-child(3) { padding-top: 12px; }
   .daytake-creator-arrival:nth-child(4) { padding-top: 66px; }
   .daytake-creator-arrival:nth-child(5) { padding-top: 12px; }

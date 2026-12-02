@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -17,12 +16,14 @@ import { ArrowRight } from 'lucide-react';
 const DESKTOP_VIDEO =
   'https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796117199/FirstNotch_Intro_16x9_WhiteBG.mp4';
 
+// 👉 Replace with your Cloudinary URL after uploading
+//    FirstNotch_Intro_Mobile_FullScreen_v2.mp4
 const MOBILE_VIDEO =
-  'https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796192990/FirstNotch_Intro_Mobile_FullScreen_1.mp4';
+  'https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796203135/FirstNotch_Intro_Mobile_FullScreen_v2.mp4';
 
-const SESSION_KEY = 'fns-intro-played-v3';
+const SESSION_KEY = 'fns-intro-played-v4';
 
-const RISE_DURATION = 1000;
+const FADE_DURATION = 900;
 
 const MAX_INTRO_DURATION = 8000;
 
@@ -48,10 +49,10 @@ export default function WebsiteIntro() {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const finishedRef = useRef(false);
-  const riseTimer = useRef<number | null>(null);
+  const fadeTimer = useRef<number | null>(null);
 
   // ====================================================
-  // FINISH INTRO
+  // FINISH INTRO — FADE OUT
   // ====================================================
 
   const finishIntro = useCallback(() => {
@@ -69,20 +70,20 @@ export default function WebsiteIntro() {
 
     setClosing(true);
 
-    riseTimer.current = window.setTimeout(() => {
+    fadeTimer.current = window.setTimeout(() => {
       setVisible(false);
       notifyIntroComplete();
-    }, RISE_DURATION);
+    }, FADE_DURATION);
   }, []);
 
   // ====================================================
   // SESSION CHECK / AUTOPLAY / SCROLL LOCK
   // ====================================================
 
- useEffect(() => {
-  if (!visible) return;
+  useEffect(() => {
+    if (!visible) return;
 
-  let alreadyPlayed = false;
+    let alreadyPlayed = false;
 
     try {
       alreadyPlayed =
@@ -152,8 +153,8 @@ export default function WebsiteIntro() {
 
       window.clearTimeout(fallbackTimer);
 
-      if (riseTimer.current !== null) {
-        window.clearTimeout(riseTimer.current);
+      if (fadeTimer.current !== null) {
+        window.clearTimeout(fadeTimer.current);
       }
 
       window.removeEventListener(
@@ -161,9 +162,7 @@ export default function WebsiteIntro() {
         handleKeyDown
       );
     };
-}, [visible, finishIntro]);
-
-  
+  }, [visible, finishIntro]);
 
   if (!visible) return null;
 
@@ -172,37 +171,34 @@ export default function WebsiteIntro() {
       role="region"
       aria-label="FirstNotch Solutions introduction"
       style={{
-        transitionDuration: `${RISE_DURATION}ms`,
+        transitionDuration: `${FADE_DURATION}ms`,
       }}
       className={`
         fixed
         inset-0
         z-[999999]
 
-        flex
+        m-0
         h-[100dvh]
-        w-full
-        items-center
-        justify-center
+        w-screen
+        p-0
 
         overflow-hidden
         bg-white
 
-        transition-transform
-        ease-[cubic-bezier(0.76,0,0.24,1)]
+        transition-opacity
+        ease-[cubic-bezier(0.4,0,0.2,1)]
 
         ${
           closing
-            ? '-translate-y-full'
-            : 'translate-y-0'
+            ? 'pointer-events-none opacity-0'
+            : 'opacity-100'
         }
       `}
     >
       {/* ================================================
-          RESPONSIVE VIDEO SOURCES
-
-          Browser can discover the video from HTML
-          without waiting for React URL selection.
+          FULL SCREEN VIDEO — ALL DEVICES
+          object-cover = no white gaps top / left / right
       ================================================= */}
 
       <video
@@ -220,18 +216,17 @@ export default function WebsiteIntro() {
           pointer-events-none
           absolute
           inset-0
+          m-0
           block
           h-full
           w-full
           select-none
+          border-0
+          p-0
           bg-white
 
-          object-contain
-          origin-center
-          scale-[0.95]
-
-          md:object-cover
-          md:scale-100
+          object-cover
+          object-center
         "
       >
         <source
@@ -277,14 +272,14 @@ export default function WebsiteIntro() {
           font-medium
           text-[#B12025]
 
-          transition-colors
-          duration-200
+          transition-opacity
+          duration-300
 
           hover:border-[#B12025]
           hover:bg-[#B12025]
           hover:text-white
 
-          max-sm:bottom-[24px]
+          max-sm:bottom-[max(24px,env(safe-area-inset-bottom))]
           max-sm:right-[20px]
           max-sm:px-[16px]
           max-sm:py-[10px]

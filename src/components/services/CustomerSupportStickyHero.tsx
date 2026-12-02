@@ -432,8 +432,10 @@ export default function CustomerSupportStickyHero() {
           top-0
           z-10
           flex
-          h-[100svh]
-          min-h-[660px]
+         h-[100svh]
+min-h-[660px]
+min-[1280px]:h-auto
+min-[1280px]:min-h-[100svh]
           w-full
           items-center
           justify-center
@@ -524,6 +526,8 @@ lg:px-[65px]
 xl:grid-cols-[1.12fr_0.88fr]
 xl:gap-[32px]
 xl:px-[90px]
+xl:pt-[145px]
+xl:pb-[65px]
 
             max-sm:px-[18px]
 max-sm:py-0
@@ -540,8 +544,10 @@ max-sm:py-0
               items-center
               text-center
 
-              lg:items-start
-              lg:text-left
+             lg:items-start
+lg:text-left
+xl:relative
+xl:top-[-25px]
             "
             variants={containerVariants}
             initial="hidden"
