@@ -592,10 +592,10 @@ export default function CulturePage() {
   const question = photos[4]; // Cricket Day
   const result = photos[5]; // Carrom Day
 
-  const galleryRows = [
-    [photos[0], photos[3], photos[6], photos[9], photos[12], photos[14], photos[4]],
-    [photos[1], photos[2], photos[7], photos[10], photos[13], photos[5], photos[8]],
-  ];
+const galleryRows = [
+  [photos[0], photos[3], photos[6], photos[9], photos[12], photos[14], photos[4]],
+  [photos[1], photos[2], photos[7], photos[10], photos[13], photos[8]],
+];
 const mosaic = [
   heroMosaicImages.slice(0, 4),
   heroMosaicImages.slice(4, 8),

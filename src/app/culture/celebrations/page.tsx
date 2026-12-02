@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // ======================================================
-// CELEBRATIONS — 15 CLOUDINARY IMAGES
+// CELEBRATIONS — 14 CLOUDINARY IMAGES
 // ======================================================
 
 const images = [
@@ -38,7 +38,7 @@ const images = [
 
   "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034894/11.Celebrations.jpg",
 
-  "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034923/12.Celebrations.jpg",
+ 
 
   "https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_1400,c_limit/v1796034995/13.Celebrations.jpg",
 

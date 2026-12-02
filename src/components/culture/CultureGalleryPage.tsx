@@ -311,7 +311,7 @@ export default function CultureGalleryPage({
                 <span className="h-px w-12 bg-[#B12025]" />
 
                 <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#B12025]">
-                  10 moments
+                {images.length} moments
                 </span>
               </div>
             </div>
