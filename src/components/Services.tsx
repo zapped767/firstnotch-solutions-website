@@ -258,8 +258,8 @@ export default function Services() {
                   className="absolute -inset-y-[12%] inset-x-0"
                 >
                   <Photo
-                    src={MEDIA.workspace}
-                    alt=""
+                   src={MEDIA.workspace}
+alt="Back office operations workspace"
                     sizes="(min-width:1024px) 42vw,100vw"
                   />
                 </div>
@@ -332,8 +332,8 @@ export default function Services() {
 
               <div className="relative hidden min-h-[300px] sm:block">
                 <Photo
-                  src={MEDIA.meeting}
-                  alt=""
+                 src={MEDIA.meeting}
+alt="Collaborative IT services workshop"
                   sizes="(min-width:1024px) 50vw,100vw"
                   className="opacity-75"
                 />

@@ -16,30 +16,39 @@ gsap.registerPlugin(ScrollTrigger);
 const PHOTOS = [
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795691646/01-laptop-work.jpg',
+    alt: 'FirstNotch employee working on a laptop',
   },
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795689286/02-teamwork.jpg',
+    alt: 'FirstNotch team collaborating at work',
   },
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795689491/03-red-pen-portrait.jpg',
+    alt: 'FirstNotch employee with a red pen',
   },
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795697714/04-office-team.jpg',
+    alt: 'FirstNotch office team',
   },
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795689603/05-gaming-lounge.jpg',
+    alt: 'FirstNotch staff recreation and gaming lounge',
   },
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795689659/06-carrom-team.jpg',
+    alt: 'FirstNotch team members playing carrom',
   },
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795689702/07-call-center.jpg',
+    alt: 'FirstNotch call center workspace',
   },
-{
-  src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795691645/08-focused-workspace.jpg',
-},
+  {
+    src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795691645/08-focused-workspace.jpg',
+    alt: 'FirstNotch employee at a focused workspace',
+  },
   {
     src: 'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto:good,w_420,c_limit/v1795689946/09-designers-worktable.jpg',
+    alt: 'FirstNotch design team worktable',
   },
 ] as const;
 
@@ -519,8 +528,8 @@ export default function Hero() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                src={photo.src}
-                alt=""
+               src={photo.src}
+alt={photo.alt}
                 draggable={false}
                 loading="eager"
                 decoding="async"

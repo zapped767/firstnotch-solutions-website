@@ -196,11 +196,11 @@ export default function Journey() {
                   className="pointer-events-none absolute -inset-8"
                 >
                   <Photo
-                    src={step.image}
-                    alt=""
-                    sizes="(min-width: 1024px) 35vw, (min-width: 640px) 68vw, 85vw"
-                    className="blur-2xl"
-                  />
+  src={step.image}
+  alt={`FirstNotch client onboarding: ${step.title}`}
+  sizes="(min-width: 1024px) 35vw, (min-width: 640px) 68vw, 85vw"
+  className="opacity-100"
+/>
                 </div>
 
                 <div
@@ -228,11 +228,11 @@ export default function Journey() {
               {/* Right panel: clear photo */}
               <div className="relative h-[210px] overflow-hidden sm:h-[240px] lg:h-full">
                 <Photo
-                  src={step.image}
-                  alt=""
-                  sizes="(min-width: 1024px) 35vw, (min-width: 640px) 68vw, 85vw"
-                  className="opacity-100"
-                />
+  src={step.image}
+  alt={`FirstNotch client onboarding: ${step.title}`}
+  sizes="(min-width: 1024px) 35vw, (min-width: 640px) 68vw, 85vw"
+  className="opacity-100"
+/>
 
                 <span
                   aria-hidden="true"
