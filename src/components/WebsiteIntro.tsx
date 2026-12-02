@@ -18,7 +18,7 @@ const DESKTOP_VIDEO =
   'https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796117199/FirstNotch_Intro_16x9_WhiteBG.mp4';
 
 const MOBILE_VIDEO =
-  'https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796115313/FirstNotch_Intro_9x16_WhiteBG.mp4';
+  'https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796192990/FirstNotch_Intro_Mobile_FullScreen_1.mp4';
 
 const SESSION_KEY = 'fns-intro-played-v3';
 
