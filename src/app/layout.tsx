@@ -1,6 +1,4 @@
-
 import type { Metadata, Viewport } from 'next';
-
 import type { ReactNode } from 'react';
 
 import { Poppins } from 'next/font/google';
@@ -57,6 +55,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   applicationName: SITE_NAME,
+
+  // ====================================================
+  // BING WEBMASTER TOOLS VERIFICATION
+  // ====================================================
+
+  verification: {
+    other: {
+      'msvalidate.01':
+        '2B2519FE42C184FB4EBDB8189D2E0742',
+    },
+  },
+
+  // ====================================================
+  // TITLE
+  // ====================================================
 
   title: {
     default: SITE_TITLE,
@@ -174,6 +187,10 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
 
+  // ====================================================
+  // FORMAT DETECTION
+  // ====================================================
+
   formatDetection: {
     email: false,
 
@@ -282,22 +299,26 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-   <html lang="en-GB">
-  <head>
-    <link
-      rel="preconnect"
-      href="https://res.cloudinary.com"
-    />
+    <html lang="en-GB">
 
-    <link
-      rel="dns-prefetch"
-      href="https://res.cloudinary.com"
-    />
-  </head>
+      <head>
+        {/* CLO​UDINARY CONNECTION OPTIMIZATION */}
 
-  <body
+        <link
+          rel="preconnect"
+          href="https://res.cloudinary.com"
+        />
+
+        <link
+          rel="dns-prefetch"
+          href="https://res.cloudinary.com"
+        />
+      </head>
+
+      <body
         className={`${poppins.variable} ${poppins.className} m-0 antialiased`}
       >
+
         {/* ================================================
             ORGANIZATION STRUCTURED DATA
         ================================================= */}
@@ -354,6 +375,7 @@ export default function RootLayout({
         <FirstNotchAIChat />
 
       </body>
+
     </html>
   );
 }
