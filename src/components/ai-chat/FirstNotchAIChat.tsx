@@ -2,7 +2,6 @@
 
 import {
   ArrowUp,
-  Bot,
   BriefcaseBusiness,
   Headphones,
   MessageCircle,
@@ -12,12 +11,17 @@ import {
   X,
 } from 'lucide-react';
 import { FormEvent, useEffect, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import Link from 'next/link';
 
 type ChatMessage = {
   id: string;
   role: 'user' | 'assistant';
   content: string;
 };
+
+const AI_LOGO =
+  'https://res.cloudinary.com/firstnotchsolutions/image/upload/f_auto,q_auto,w_160/v1796288060/92730ee1-1318-4724-a543-f78af994a143.png';
 
 const QUICK_ACTIONS = [
   {
@@ -187,9 +191,11 @@ export default function FirstNotchAIChat() {
           <div className="relative flex items-center justify-between gap-2 sm:gap-4">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-[0_8px_25px_rgba(0,0,0,0.16)]">
-                  <Bot
-                    className="h-6 w-6 text-[#B12025]"
-                    strokeWidth={2.2}
+                  <img
+                    src={AI_LOGO}
+                    alt="FirstNotch Solutions"
+                    className="h-9 w-9 object-contain"
+                    draggable={false}
                   />
 
                   <span className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-[3px] border-[#B12025] bg-[#4ADE80]" />
@@ -201,13 +207,10 @@ export default function FirstNotchAIChat() {
                       FirstNotch AI
                     </h2>
 
-                    <Sparkles className="h-4 w-4 text-white/80" />
+                    
                   </div>
 
-                  <div className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-white/80">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#5CF28B]" />
-                    AI Assistant • Online
-                  </div>
+                 
                 </div>
               </div>
 
@@ -251,20 +254,132 @@ export default function FirstNotchAIChat() {
                     }`}
                   >
                     {!isUser && (
-                      <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B12025]">
-                        <Bot className="h-3.5 w-3.5 text-white" />
+                      <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#B12025]/15 bg-white shadow-sm">
+                        <img
+                          src={AI_LOGO}
+                          alt="FirstNotch AI"
+                          className="h-5 w-5 object-contain"
+                          draggable={false}
+                        />
                       </div>
                     )}
 
                     <div
                       className={[
-                        'max-w-[82%] px-4 py-3 text-[13px] leading-[1.65]',
+'min-w-0 max-w-[88%] px-4 py-3 text-[13px] leading-[1.75]',
                         isUser
                           ? 'rounded-[20px] rounded-br-[6px] bg-[#17191C] text-white'
                           : 'rounded-[20px] rounded-bl-[6px] border border-black/[0.05] bg-white text-[#303238] shadow-[0_5px_20px_rgba(0,0,0,0.04)]',
                       ].join(' ')}
                     >
-                      {message.content}
+                     {isUser ? (
+  <p className="whitespace-pre-wrap break-words">
+    {message.content}
+  </p>
+) : (
+  <div className="min-w-0 break-words text-[13px] leading-[1.75]">
+    <ReactMarkdown
+      skipHtml
+      components={{
+        p: ({ children }) => (
+          <p className="mb-3 last:mb-0">
+            {children}
+          </p>
+        ),
+
+        strong: ({ children }) => (
+          <strong className="font-semibold text-[#17191C]">
+            {children}
+          </strong>
+        ),
+
+        ul: ({ children }) => (
+          <ul className="mb-3 ml-4 list-disc space-y-1.5 marker:text-[#B12025]">
+            {children}
+          </ul>
+        ),
+
+        ol: ({ children }) => (
+          <ol className="mb-3 ml-4 list-decimal space-y-1.5 marker:font-semibold marker:text-[#B12025]">
+            {children}
+          </ol>
+        ),
+
+        li: ({ children }) => (
+          <li className="pl-0.5">
+            {children}
+          </li>
+        ),
+
+        h1: ({ children }) => (
+          <h3 className="mb-2 mt-3 text-[15px] font-semibold text-[#B12025]">
+            {children}
+          </h3>
+        ),
+
+        h2: ({ children }) => (
+          <h3 className="mb-2 mt-3 text-[14px] font-semibold text-[#B12025]">
+            {children}
+          </h3>
+        ),
+
+        h3: ({ children }) => (
+          <h3 className="mb-2 mt-3 text-[13px] font-semibold text-[#B12025]">
+            {children}
+          </h3>
+        ),
+
+        a: ({ href, children }) => {
+          const allowedRoutes = [
+            '/',
+            '/services',
+            '/about',
+            '/how-we-hire',
+            '/culture',
+            '/work-with-us',
+            '/book-a-free-call',
+          ];
+
+          if (href && allowedRoutes.includes(href)) {
+            return (
+              <Link
+                href={href}
+                onClick={() => setIsOpen(false)}
+                className="font-semibold text-[#B12025] underline decoration-[#B12025]/40 underline-offset-4 transition hover:text-[#961B20]"
+              >
+                {children}
+              </Link>
+            );
+          }
+
+          if (
+            href ===
+            'mailto:info@firstnotch-solutions.com'
+          ) {
+            return (
+              <a
+                href={href}
+                className="font-semibold text-[#B12025] underline underline-offset-4"
+              >
+                {children}
+              </a>
+            );
+          }
+
+          return <span>{children}</span>;
+        },
+
+        img: () => null,
+
+        hr: () => (
+          <hr className="my-3 border-black/10" />
+        ),
+      }}
+    >
+      {message.content}
+    </ReactMarkdown>
+  </div>
+)}
                     </div>
                   </div>
                 );
@@ -302,8 +417,13 @@ export default function FirstNotchAIChat() {
               {/* AI TYPING */}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B12025]">
-                    <Bot className="h-3.5 w-3.5 text-white" />
+                  <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#B12025]/15 bg-white shadow-sm">
+                    <img
+                      src={AI_LOGO}
+                      alt="FirstNotch AI"
+                      className="h-5 w-5 object-contain"
+                      draggable={false}
+                    />
                   </div>
 
                   <div className="flex items-center gap-1 rounded-[18px] rounded-bl-[6px] border border-black/[0.05] bg-white px-4 py-4 shadow-sm">

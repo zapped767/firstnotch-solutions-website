@@ -42,20 +42,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PHOTOS = [
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/01.About.jpg',
+  
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024118/02.About.jpg',
-  'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/03.About.jpg',
+  
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/04.About.jpg',
+  'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796211124/04.Sales.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024118/05.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024118/06.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/07About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024118/08.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/09.About.jpg',
-  'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/10.About.jpg',
+  
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/11.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024120/12.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024120/13.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024120/14.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024120/15.About.jpg',
+  'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024119/10.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024120/16.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024121/17.About.jpg',
   'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796024121/18.About.jpg',

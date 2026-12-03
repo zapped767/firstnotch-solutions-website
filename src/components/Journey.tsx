@@ -187,13 +187,12 @@ export default function Journey() {
           {JOURNEY.map((step) => (
             <article
               key={step.number}
-              className="grid w-[85vw] shrink-0 snap-center overflow-hidden rounded-[18px] border border-[#B12025]/15 bg-white shadow-[0_8px_30px_rgba(177,32,37,0.04)] sm:w-[68vw] lg:h-[clamp(380px,47svh,500px)] lg:w-[70vw] lg:grid-cols-2 xl:w-[60vw]"
-            >
+className="grid w-[85vw] shrink-0 snap-center overflow-hidden rounded-[18px] border border-[#B12025]/15 bg-white shadow-[0_8px_30px_rgba(177,32,37,0.04)] max-sm:grid-rows-[1fr_210px] sm:w-[68vw] lg:h-[clamp(380px,47svh,500px)] lg:w-[70vw] lg:grid-cols-2 xl:w-[60vw]"            >
               {/* Left panel: blurred photo with white overlay */}
-              <div className="relative flex min-h-[310px] flex-col justify-between overflow-hidden bg-white p-6 sm:p-8">
+              <div className="relative flex min-h-0 flex-col justify-start overflow-hidden bg-white p-5 sm:min-h-[310px] sm:justify-between sm:p-8">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-8"
+               className="pointer-events-none absolute -inset-8 hidden sm:block"
                 >
                   <Photo
   src={step.image}
@@ -205,7 +204,7 @@ export default function Journey() {
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-white/85"
+                 className="pointer-events-none absolute inset-0 hidden bg-white/85 sm:block"
                 />
 
                 <div className="relative z-10 flex items-center justify-between">
@@ -214,19 +213,19 @@ export default function Journey() {
                   </span>
                 </div>
 
-                <div className="relative z-10 mt-8">
+                <div className="relative z-10 mt-4 sm:mt-8">
                   <h3 className="max-w-[340px] text-[clamp(1.6rem,2.5vw,2.6rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
                     {step.title}
                   </h3>
 
-                  <p className="mt-4 max-w-[350px] text-xs font-normal leading-6">
+                  <p className="mt-2 max-w-[350px] text-xs font-normal leading-5 sm:mt-4 sm:leading-6">
                     {step.body}
                   </p>
                 </div>
               </div>
 
               {/* Right panel: clear photo */}
-              <div className="relative h-[210px] overflow-hidden sm:h-[240px] lg:h-full">
+              <div className="relative h-[210px] overflow-hidden max-sm:self-end sm:h-[240px] lg:h-full">
                 <Photo
   src={step.image}
   alt={`FirstNotch client onboarding: ${step.title}`}

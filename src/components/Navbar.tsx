@@ -413,26 +413,57 @@ export default function Navbar() {
           px-5 sm:px-8 lg:px-14
         "
       >
-        {/* FIRSTNOTCH LOGO */}
+      {/* FIRSTNOTCH LOGO + CHRISTMAS SANTA GIF */}
 
-        <Link
-          href="/"
-          onClick={closeAllMenus}
-          aria-label="FirstNotch Solutions home"
-          className="
-            flex w-[130px] shrink-0 items-center
-            sm:w-[145px] lg:w-[165px]
-          "
-        >
-          <Image
-            src={LOGOS.red}
-            alt="FirstNotch Solutions"
-            width={190}
-            height={67}
-            priority
-            className="h-auto w-full object-contain"
-          />
-        </Link>
+<div className="flex shrink-0 items-center gap-0">
+
+  {/* FIRSTNOTCH LOGO */}
+  <Link
+    href="/"
+    onClick={closeAllMenus}
+    aria-label="FirstNotch Solutions home"
+    className="
+      flex w-[130px] shrink-0 items-center
+      sm:w-[145px] lg:w-[165px]
+    "
+  >
+    <Image
+      src={LOGOS.red}
+      alt="FirstNotch Solutions"
+      width={190}
+      height={67}
+      priority
+      className="h-auto w-full object-contain"
+    />
+  </Link>
+
+  {/* CHRISTMAS SKATING SANTA */}
+  <div
+    aria-hidden="true"
+    className="
+      pointer-events-none
+      relative shrink-0 overflow-hidden
+      h-[50px] w-[50px]
+      sm:h-[65px] sm:w-[65px]
+      lg:h-[80px] lg:w-[80px]
+      motion-reduce:hidden
+    "
+  >
+    <Image
+      src="/images/christmas/santa-skate.gif"
+      alt=""
+      width={480}
+      height={480}
+      unoptimized
+      className="
+        h-full w-full
+scale-[1.8]
+        object-contain
+      "
+    />
+  </div>
+
+</div>
 
         {/* =============================================
             DESKTOP NAVIGATION
