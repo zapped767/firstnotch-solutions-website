@@ -136,7 +136,9 @@ export default function BookAFreeCallPage() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<FormData>(emptyForm);
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
-  const [submitted, setSubmitted] = useState(false);
+ const [submitted, setSubmitted] = useState(false);
+const [isSubmitting, setIsSubmitting] = useState(false);
+const [submitError, setSubmitError] = useState("");
   const [officeOpen, setOfficeOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -183,12 +185,55 @@ export default function BookAFreeCallPage() {
     setStep((value) => Math.min(3, value + 1));
   };
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!stepOneValid || !stepTwoValid) return;
-    // Connect this to your API / CRM / email endpoint.
+const submit = async (
+  event: FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
+
+  if (!stepOneValid || !stepTwoValid || isSubmitting) {
+    return;
+  }
+
+  const website = new window.FormData(
+    event.currentTarget
+  ).get("website");
+
+  setIsSubmitting(true);
+  setSubmitError("");
+
+  try {
+    const response = await fetch("/api/discovery-call", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        ...form,
+        website: website || "",
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Unable to send your request."
+      );
+    }
+
     setSubmitted(true);
-  };
+  } catch (error) {
+    setSubmitError(
+      error instanceof Error
+        ? error.message
+        : "Something went wrong. Please try again."
+    );
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
 
   return (
@@ -437,11 +482,21 @@ export default function BookAFreeCallPage() {
                     </div>
                   )}
 
-                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#17191C]/10 pt-5 sm:mt-8 sm:pt-6">
+                  {submitError && (
+  <div
+    role="alert"
+    className="mt-5 rounded-[12px] border border-[#B12025]/20 bg-[#fff1f1] px-4 py-3 text-[12px] leading-5 text-[#B12025]"
+  >
+    {submitError}
+  </div>
+)}
+
+<div className="mt-6 flex items-center justify-between gap-3 border-t border-[#17191C]/10 pt-5 sm:mt-8 sm:pt-6">
                     {step > 1 ? (
                       <button
                         type="button"
                         onClick={() => setStep((s) => s - 1)}
+disabled={isSubmitting}
                         className="inline-flex min-h-[42px] items-center gap-2 rounded-full px-2 text-[11px] font-semibold text-[#17191C]/60 hover:text-[#17191C]"
                       >
                         <ArrowLeft className="h-4 w-4" /> Back
@@ -462,9 +517,27 @@ export default function BookAFreeCallPage() {
                         Continue <ArrowRight className="h-4 w-4" />
                       </button>
                     ) : (
-                      <button type="submit" className={primaryButton}>
-                        Send request <ArrowUpRight className="h-4 w-4" />
-                      </button>
+                      <button
+  type="submit"
+  disabled={isSubmitting}
+  aria-busy={isSubmitting}
+  className={primaryButton}
+>
+  {isSubmitting ? (
+    <>
+      <span
+        aria-hidden="true"
+        className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+      />
+      Sending request...
+    </>
+  ) : (
+    <>
+      Send request
+      <ArrowUpRight className="h-4 w-4" />
+    </>
+  )}
+</button>
                     )}
                   </div>
                 </form>
