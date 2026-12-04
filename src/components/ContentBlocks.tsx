@@ -297,7 +297,7 @@ export function About() {
           </h2>
 
           <p
-  className="mt-3 text-[12px] font-light leading-[1.6] text-black/60 sm:mt-6 sm:text-sm sm:leading-[1.7]"
+  className="mt-3 text-[12px] font-light leading-[1.6] text-black/70 sm:mt-6 sm:text-sm sm:leading-[1.7]"
 >
             {COPY.about}
           </p>
@@ -518,7 +518,7 @@ export function Hiring() {
 
           <p
             data-fns-reveal
-            className="mt-4 max-w-[580px] text-[12px] font-light leading-[1.6] text-black/60 sm:mt-7 sm:text-sm sm:leading-[1.7]"
+            className="mt-4 max-w-[580px] text-[12px] font-light leading-[1.6] text-black/70 sm:mt-7 sm:text-sm sm:leading-[1.7]"
           >
             {COPY.hiring}
           </p>
@@ -730,7 +730,7 @@ export function ResultsIndustries() {
                 text-[11px]
                 font-light
                 leading-[1.6]
-                text-black/60
+                text-black/70
 
                 sm:mt-6
                 sm:text-sm

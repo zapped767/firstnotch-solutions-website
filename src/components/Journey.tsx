@@ -190,17 +190,7 @@ export default function Journey() {
 className="grid w-[85vw] shrink-0 snap-center overflow-hidden rounded-[18px] border border-[#B12025]/15 bg-white shadow-[0_8px_30px_rgba(177,32,37,0.04)] max-sm:grid-rows-[1fr_210px] sm:w-[68vw] lg:h-[clamp(380px,47svh,500px)] lg:w-[70vw] lg:grid-cols-2 xl:w-[60vw]"            >
               {/* Left panel: blurred photo with white overlay */}
               <div className="relative flex min-h-0 flex-col justify-start overflow-hidden bg-white p-5 sm:min-h-[310px] sm:justify-between sm:p-8">
-                <div
-                  aria-hidden="true"
-               className="pointer-events-none absolute -inset-8 hidden sm:block"
-                >
-                  <Photo
-  src={step.image}
-  alt={`FirstNotch client onboarding: ${step.title}`}
-  sizes="(min-width: 1024px) 35vw, (min-width: 640px) 68vw, 85vw"
-  className="opacity-100"
-/>
-                </div>
+                
 
                 <div
                   aria-hidden="true"

@@ -415,7 +415,49 @@ export default function Navbar() {
       >
       {/* FIRSTNOTCH LOGO + CHRISTMAS SANTA GIF */}
 
-<div className="flex shrink-0 items-center gap-0">
+<div className="relative isolate flex shrink-0 items-center gap-0">
+
+{/* CHRISTMAS SNOWFALL */}
+<div
+  aria-hidden="true"
+  className="
+    pointer-events-none absolute
+    inset-x-0 top-[-4px] bottom-[-4px]
+    z-20 overflow-hidden
+    motion-reduce:hidden
+  "
+>
+  {Array.from({ length: 24 }, (_, index) => {
+    const particles = [
+      { symbol: '★', color: '#168342' },
+      { symbol: '❄', color: '#B12025' },
+      { symbol: '●', color: '#EFCB4B' },
+      { symbol: '❄', color: '#FFFFFF' },
+    ];
+
+    const particle = particles[index % 4];
+
+    return (
+      <span
+        key={index}
+        className="fns-christmas-snowflake"
+        style={{
+          left: `${(index * 37) % 100}%`,
+          color: particle.color,
+          fontSize: `${6 + (index % 5)}px`,
+          animationDuration: `${10 + (index % 8)}s`,
+          animationDelay: `-${index * 0.85}s`,
+          textShadow:
+            index % 4 === 3
+              ? '0 0 2px #91AFC5'
+              : 'none',
+        }}
+      >
+        {particle.symbol}
+      </span>
+    );
+  })}
+</div>
 
   {/* FIRSTNOTCH LOGO */}
   <Link
@@ -451,7 +493,7 @@ export default function Navbar() {
   >
     <Image
       src="/images/christmas/santa-skate.gif"
-      alt=""
+alt="Animated Christmas Santa Claus skating"
       width={480}
       height={480}
       unoptimized

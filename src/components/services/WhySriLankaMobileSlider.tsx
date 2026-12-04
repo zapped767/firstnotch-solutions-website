@@ -174,9 +174,10 @@ export default function WhySriLankaMobileSlider() {
 
   return (
     <div
-      className="w-full overflow-hidden md:hidden"
-      aria-label="Benefits of Sri Lanka outsourcing"
-    >
+  role="group"
+  className="w-full overflow-hidden md:hidden"
+  aria-label="Benefits of Sri Lanka outsourcing"
+>
       {/* MOBILE AUTO-SCROLLING CARDS */}
 
       <div
@@ -241,37 +242,51 @@ export default function WhySriLankaMobileSlider() {
         )}
       </div>
 
-      {/* CAROUSEL PROGRESS DOTS */}
+     {/* ACCESSIBLE CAROUSEL PROGRESS DOTS */}
 
-      <div
-        className="mt-4 flex items-center justify-center gap-2"
-        aria-label="Select a benefit"
-      >
-        {benefits.map((benefit, index) => (
-          <button
-            key={benefit.title}
-            type="button"
-            onClick={() => chooseCard(index)}
-            aria-label={`Show ${benefit.title}`}
-            aria-current={
-              active === index ? "true" : undefined
-            }
-            className={`
-              h-[5px] rounded-full
-              transition-all duration-300
-              focus-visible:outline
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-[#B12025]
-              ${
-                active === index
-                  ? "w-8 bg-[#B12025]"
-                  : "w-3 bg-[#B12025]/20"
-              }
-            `}
-          />
-        ))}
-      </div>
+<div
+  role="group"
+  aria-label="Select a benefit"
+  className="mt-1 flex items-center justify-center"
+>
+  {benefits.map((benefit, index) => (
+    <button
+      key={benefit.title}
+      type="button"
+      onClick={() => chooseCard(index)}
+      aria-label={`Show ${benefit.title}`}
+      aria-current={
+        active === index ? "true" : undefined
+      }
+      className="
+        relative flex
+        h-[44px] w-[44px]
+        shrink-0
+        items-center justify-center
+        rounded-full
+        bg-transparent
+        cursor-pointer
+        focus-visible:outline
+        focus-visible:outline-2
+        focus-visible:outline-[#B12025]
+      "
+    >
+      <span
+        aria-hidden="true"
+        className={`
+          pointer-events-none
+          block h-[5px] rounded-full
+          transition-all duration-300
+          ${
+            active === index
+              ? "w-8 bg-[#B12025]"
+              : "w-3 bg-[#B12025]/60"
+          }
+        `}
+      />
+    </button>
+  ))}
+</div>
     </div>
   );
 }

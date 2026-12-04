@@ -197,7 +197,7 @@ function WorkflowPreview() {
                 {item}
               </span>
 
-              <span className="text-[9px] text-[#17191C]/35">
+              <span className="text-[9px] text-[#17191C]/70">
                 0{index + 1}
               </span>
             </div>
@@ -290,7 +290,7 @@ function ResolutionPreview() {
                 </p>
               </div>
 
-              <span className="text-[9px] text-[#B12025]/70">
+              <span className="text-[9px] text-[#B12025]">
                 {number}
               </span>
             </div>
@@ -400,7 +400,7 @@ function QualityPreview() {
             Quality trend
           </p>
 
-          <span className="text-[8px] text-[#17191C]/40">
+          <span className="text-[8px] text-[#17191C]/70">
             SAMPLE
           </span>
         </div>
@@ -485,7 +485,7 @@ function SecurityPreview() {
                   {title}
                 </p>
 
-                <p className="mt-0.5 text-[9px] text-[#17191C]/45">
+                <p className="mt-0.5 text-[9px] text-[#17191C]/70">
                   {subtitle}
                 </p>
               </div>
@@ -512,7 +512,7 @@ function SecurityPreview() {
               Protected access
             </p>
 
-            <p className="mt-0.5 text-[9px] text-[#17191C]/50">
+            <p className="mt-0.5 text-[9px] text-[#17191C]/70">
               Permission-based workflow
             </p>
           </div>
@@ -1037,7 +1037,7 @@ function FeatureCard({
       <div className="mb-3 flex items-center justify-between gap-3 sm:mb-6 sm:gap-4">
         <span
           className={`text-[9px] font-semibold uppercase tracking-[0.12em] sm:text-[10px] sm:tracking-[0.15em] ${
-            red ? 'text-white/85' : 'text-[#B12025]'
+            red ? 'text-white' : 'text-[#B12025]'
           }`}
         >
           {config.label}
@@ -1945,7 +1945,7 @@ cards.forEach((card, index) => {
     <span className="text-[#B12025]">.</span>
   </h2>
 
-  <p className="mt-2.5 max-w-[550px] text-[11px] font-light leading-[1.65] text-[#17191C]/60 sm:mt-4 sm:text-[13px] sm:leading-7">
+  <p className="mt-2.5 max-w-[550px] text-[11px] font-light leading-[1.65] text-[#17191C]/70 sm:mt-4 sm:text-[13px] sm:leading-7">
     Your processes, your standards, and a team
     that works like it belongs in-house.
   </p>
@@ -1957,7 +1957,8 @@ cards.forEach((card, index) => {
 
         {/* MOBILE: HORIZONTAL SWIPE / DESKTOP: ORIGINAL GRID */}
 <div
-  aria-label="FirstNotch standards cards"
+  role="group"
+aria-label="FirstNotch standards cards"
   className="
     -mx-4 flex snap-x snap-mandatory
     items-stretch gap-3

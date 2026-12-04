@@ -156,3 +156,73 @@
 .culture-route form button[type="submit"]:disabled svg {
   stroke: #ffffff !important;
 }
+
+/* =========================================
+   FIRSTNOTCH CHRISTMAS SNOWFALL
+========================================= */
+
+.fns-christmas-snowflake {
+  position: absolute;
+  top: -15px;
+  display: block;
+
+  line-height: 1;
+  font-weight: 600;
+
+  background: transparent;
+  pointer-events: none;
+  user-select: none;
+
+  opacity: 0;
+
+  animation-name: fns-christmas-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fns-christmas-snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0)
+      rotate(0deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.85;
+  }
+
+  40% {
+    transform: translate3d(7px, 35px, 0)
+      rotate(90deg);
+  }
+
+  70% {
+    transform: translate3d(-6px, 65px, 0)
+      rotate(180deg);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translate3d(5px, 110px, 0)
+      rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* MOBILE VIEW */
+@media (max-width: 639px) {
+  .fns-christmas-snowflake {
+    font-size: 7px !important;
+  }
+
+  .fns-christmas-snowflake:nth-child(n + 17) {
+    display: none;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .fns-christmas-snowflake {
+    display: none;
+  }
+}

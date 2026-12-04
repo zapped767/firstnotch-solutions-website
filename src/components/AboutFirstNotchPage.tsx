@@ -529,7 +529,7 @@ function AboutHero() {
           <div
             key={src}
             data-orbit-card
-            className="absolute left-1/2 top-0 h-[76px] w-[57px] opacity-0 sm:h-[105px] sm:w-[80px] lg:h-[139px] lg:w-[105px] xl:h-[151px] xl:w-[115px]"
+            className="absolute left-1/2 top-0 h-[65px] w-[49px] opacity-0 sm:h-[105px] sm:w-[80px] lg:h-[139px] lg:w-[105px] xl:h-[151px] xl:w-[115px]"
           >
             <div className="h-full w-full overflow-hidden rounded-[13px] bg-[#f5efef] shadow-[0_15px_36px_rgba(23,25,28,.15)] sm:rounded-[18px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -585,7 +585,7 @@ function AboutHero() {
   FIRSTNOTCH SOLUTIONS · EST. 2022
 </p>
 
-<h1 className="mt-[10px] max-w-[290px] text-[32px] font-semibold leading-[.92] tracking-[-.065em] text-[#B12025] sm:mt-6 sm:max-w-[960px] sm:text-[clamp(2.95rem,6.4vw,7.4rem)] sm:leading-[1.03] sm:tracking-[-.08em]">
+<h1 className="mt-[10px] max-w-[290px] text-[28px] font-semibold leading-[.92] tracking-[-.065em] text-[#B12025] sm:mt-6 sm:max-w-[960px] sm:text-[clamp(2.95rem,6.4vw,7.4rem)] sm:leading-[1.03] sm:tracking-[-.08em]">
   <RiseWords text="About FirstNotch Solutions" />
 </h1>
 
@@ -820,7 +820,7 @@ if (valuesSlider) {
           </div>
 
           <div>
-            <h2 className="max-w-[850px] text-[28px] font-semibold leading-[1.06] tracking-[-.055em] sm:text-[clamp(2.7rem,5.3vw,6.2rem)] sm:leading-[1.09] sm:tracking-[-.068em]">
+            <h2 className="max-w-[850px] text-[23px] font-semibold leading-[1.12] tracking-[-.045em] sm:text-[clamp(2.7rem,5.3vw,6.2rem)] sm:leading-[1.09] sm:tracking-[-.068em]">
   <ScrollWords
     text="Built in Sri Lanka. Working with the world."
   />
@@ -828,7 +828,7 @@ if (valuesSlider) {
 
             <p
               data-about-in
-              className="mt-8 max-w-[760px] text-[15px] leading-[1.95] text-[#17191C]/70"
+              className="mt-4 max-w-[760px] text-[12px] leading-[1.7] text-[#17191C]/70 sm:mt-8 sm:text-[15px] sm:leading-[1.95]"
             >
               FirstNotch was started by people
               with years of experience in sales,
@@ -1185,7 +1185,7 @@ if (valuesSlider) {
 
       <section
         aria-label="Furniture retailer testimonial"
-       className="overflow-hidden bg-[#B12025] px-5 py-[55px] text-white sm:px-8 sm:py-[110px] lg:px-14 lg:py-[150px]"
+       className="overflow-hidden bg-[#B12025] px-5 py-[30px] text-white sm:px-8 sm:py-[110px] lg:px-14 lg:py-[150px]"
       >
         <div className="mx-auto max-w-[1420px]">
          
@@ -1195,7 +1195,7 @@ if (valuesSlider) {
               data-about-quote
               role="text"
               aria-label={QUOTE}
-             className="mt-2 max-w-[1160px] text-[24px] font-semibold leading-[1.28] tracking-[-.045em] sm:mt-4 sm:text-[clamp(2rem,4.3vw,5rem)] sm:leading-[1.35] sm:tracking-[-.06em]"
+             className="mt-2 max-w-[1160px] text-[19px] font-semibold leading-[1.25] tracking-[-.045em] sm:mt-4 sm:text-[clamp(2rem,4.3vw,5rem)] sm:leading-[1.35] sm:tracking-[-.06em]"
             >
               {QUOTE.split(/\s+/).map(
                 (word, i) => (
