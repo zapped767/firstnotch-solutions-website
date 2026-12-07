@@ -29,7 +29,7 @@ import {
   X,
 } from 'lucide-react';
 
-const CAREERS_EMAIL = 'careers@firstnotch-solutions.com';
+const CAREERS_EMAIL = 'hr@firstnotch-solutions.com';
 
 // ======================================================
 // FIRSTNOTCH WORK WITH US — CONTENT
@@ -158,7 +158,7 @@ const applySteps = [
   },
   {
     title: 'Send your CV',
-    body: 'Email your CV to careers@firstnotch-solutions.com with the job title in the subject line.',
+    body: 'Email your CV to hr@firstnotch-solutions.com with the job title in the subject line.',
   },
   {
     title: 'Hear back',

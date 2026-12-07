@@ -678,27 +678,61 @@ disabled={isSubmitting}
         </div>
       </section>
 
-      {/* TESTIMONIAL / TRUST */}
-      <section className="bg-[#17191C] px-5 py-[60px] text-white sm:px-8 sm:py-[120px] lg:px-14">
-        <div className="mx-auto grid max-w-[1440px] gap-9 lg:grid-cols-[.35fr_1fr] lg:gap-20">
-          <div>
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#B12025] text-[30px] font-semibold sm:h-16 sm:w-16 sm:text-[42px]">
-              &ldquo;
-            </div>
-          </div>
-          <div>
-            <p className="max-w-[980px] text-[clamp(1.65rem,7vw,2.3rem)] font-semibold leading-[1.2] tracking-[-0.045em] sm:text-[clamp(2.5rem,4vw,4.5rem)]">
-              We came away from the call knowing how many people we would need for our busy season.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5 sm:mt-10 sm:pt-7">
-              <span className="text-[11px] font-semibold sm:text-[13px]">Event organiser</span>
-              <span className="rounded-full border border-white/15 px-3 py-1.5 text-[9px] text-white/55 sm:text-[10px]">
-                Team size worked out on the call
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+
+{/* TESTIMONIAL / TRUST */}
+<section className="relative overflow-hidden bg-[#17191C] px-5 py-[60px] text-white sm:px-8 sm:py-[100px] lg:px-14 lg:py-[120px]">
+  <div className="mx-auto grid max-w-[1440px] items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 xl:gap-20">
+
+    {/* LEFT SIDE — CLOUDINARY VIDEO CARD */}
+    <div className="relative w-full">
+      <div
+        className="
+          relative
+          aspect-video
+          w-full
+          overflow-hidden
+          rounded-[24px]
+          bg-[#17191C]
+          sm:rounded-[36px]
+          lg:rounded-[48px]
+        "
+      >
+        <video
+          src="https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796371814/discovery-call.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          disablePictureInPicture
+          disableRemotePlayback
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </div>
+    </div>
+
+    {/* RIGHT SIDE — TESTIMONIAL CONTENT */}
+    <div>
+      <p className="max-w-[980px] text-[clamp(1.65rem,7vw,2.3rem)] font-semibold leading-[1.2] tracking-[-0.045em] sm:text-[clamp(2.5rem,4vw,4.5rem)]">
+        We came away from the call knowing how many people
+        we would need for our busy season.
+      </p>
+
+      <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5 sm:mt-10 sm:pt-7">
+        <span className="text-[11px] font-semibold sm:text-[13px]">
+          Event organiser
+        </span>
+
+        <span className="rounded-full border border-white/15 px-3 py-1.5 text-[9px] text-white/55 sm:text-[10px]">
+          Team size worked out on the call
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
       {/* FAQ */}
       <section className="bg-[#F4F4F5] px-5 py-[58px] sm:px-8 sm:py-[110px] lg:px-14">
