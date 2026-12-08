@@ -1,6 +1,12 @@
 "use client";
 
 import Link from "next/link";
+
+import PhoneInput, {
+  isValidPhoneNumber,
+} from "react-phone-number-input";
+
+import "react-phone-number-input/style.css";
 import {
   ArrowLeft,
   ArrowRight,
@@ -115,6 +121,7 @@ type FormData = {
   company: string;
   email: string;
   country: string;
+  phone: string;
   service: string;
   startDate: string;
   hours: string;
@@ -126,12 +133,12 @@ const emptyForm: FormData = {
   company: "",
   email: "",
   country: "",
+  phone: "",
   service: "",
   startDate: "",
   hours: "",
   notes: "",
 };
-
 export default function BookAFreeCallPage() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<FormData>(emptyForm);
@@ -174,8 +181,13 @@ const [submitError, setSubmitError] = useState("");
   const update = (key: keyof FormData, value: string) =>
     setForm((prev) => ({ ...prev, [key]: value }));
 
-  const stepOneValid =
-    form.name.trim() && form.company.trim() && /\S+@\S+\.\S+/.test(form.email) && form.country.trim();
+ const stepOneValid =
+  form.name.trim() &&
+  form.company.trim() &&
+  /\S+@\S+\.\S+/.test(form.email) &&
+  form.country.trim() &&
+  form.phone &&
+  isValidPhoneNumber(form.phone);
 
   const stepTwoValid = form.service && form.startDate && form.hours;
 
@@ -370,16 +382,50 @@ const submit = async (
                           className={inputClass}
                         />
                       </Field>
-                      <Field label="Country" required>
-                        <input
-                          value={form.country}
-                          onChange={(e) => update("country", e.target.value)}
-                          autoComplete="country-name"
-                          required
-                          placeholder="Your country"
-                          className={inputClass}
-                        />
-                      </Field>
+                     <Field label="Country" required>
+  <input
+    value={form.country}
+    onChange={(e) => update("country", e.target.value)}
+    autoComplete="country-name"
+    required
+    placeholder="Your country"
+    className={inputClass}
+  />
+</Field>
+
+{/* INTERNATIONAL MOBILE NUMBER */}
+<div className="sm:col-span-2">
+  <label
+    htmlFor="discovery-phone"
+    className="mb-2 block text-[10px] font-semibold text-[#17191C]/70 sm:text-[11px]"
+  >
+    Mobile number
+    <span className="ml-1 text-[#B12025]">*</span>
+  </label>
+
+  <PhoneInput
+    id="discovery-phone"
+    international
+    defaultCountry="LK"
+    countryCallingCodeEditable={false}
+    value={form.phone || undefined}
+    onChange={(value) => update("phone", value || "")}
+    placeholder="Enter mobile number"
+    autoComplete="tel"
+    className="fns-discovery-phone"
+    required
+  />
+
+  {form.phone && !isValidPhoneNumber(form.phone) && (
+    <p className="mt-2 text-[10px] text-[#B12025]">
+      Please enter a valid mobile number.
+    </p>
+  )}
+
+  <p className="mt-2 text-[10px] text-[#17191C]/45">
+    Select your country code and enter your mobile number.
+  </p>
+</div>
                     </div>
                   )}
 

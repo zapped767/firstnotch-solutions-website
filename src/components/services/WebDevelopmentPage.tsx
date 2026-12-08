@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -704,25 +705,32 @@ export default function WebDevelopmentPage() {
 
           // Testimonial text reveal
 
-          gsap.fromTo(
-            '[data-wd-quote-word]',
-            {
-              opacity: 0.17,
-              y: 13,
-            },
-            {
-              opacity: 1,
-              y: 0,
-              stagger: 0.02,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: '#wd-quote',
-                start: 'top 80%',
-                end: 'bottom 58%',
-                scrub: 0.7,
-              },
-            }
-          );
+        // Testimonial text reveal — tablet and desktop only
+
+mm.add(
+  '(min-width: 640px) and (prefers-reduced-motion: no-preference)',
+  () => {
+    gsap.fromTo(
+      '[data-wd-quote-word]',
+      {
+        opacity: 0.17,
+        y: 13,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        stagger: 0.02,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#wd-quote',
+          start: 'top 80%',
+          end: 'bottom 58%',
+          scrub: 0.7,
+        },
+      }
+    );
+  }
+);
 
           // Four-step team progress line
 
@@ -1404,7 +1412,7 @@ export default function WebDevelopmentPage() {
             </dl>
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-x-10 gap-y-5 border-t border-[#B12025]/15 pt-6">
+        <div className="mt-7 hidden flex-wrap gap-x-10 gap-y-5 border-t border-[#B12025]/15 pt-6 sm:flex">
             {[
               ['85%', 'client retention rate'],
               [
@@ -1435,16 +1443,26 @@ export default function WebDevelopmentPage() {
       ============================================== */}
 
       <section
-        id="wd-quote"
-        className="bg-[#FFF4F4] px-5 py-16 sm:px-8 lg:px-14 lg:py-20"
+       id="wd-quote"
+className="bg-[#FFF4F4] px-5 py-8 sm:px-8 sm:py-16 lg:px-14 lg:py-20"
       >
-        <div className="mx-auto grid max-w-[1420px] items-center gap-9 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
+       <div className="mx-auto grid max-w-[1420px] items-center gap-5 sm:gap-9 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B12025]">
               Boutique hotel / Client experience
             </p>
 
-            <blockquote className="mt-5 text-[clamp(2rem,3.9vw,4.1rem)] font-semibold leading-[1.19] tracking-[-.055em]">
+            <blockquote className="
+  mt-3
+  text-[clamp(19px,5.5vw,25px)]
+  font-semibold
+  leading-[1.35]
+  tracking-[-.045em]
+  sm:mt-5
+  sm:text-[clamp(2rem,3.9vw,4.1rem)]
+  sm:leading-[1.19]
+  sm:tracking-[-.055em]
+">
               {'“Guests can now book rooms straight from our website, and it works well on a phone. More of our bookings come in directly instead of through travel sites.”'
                 .split(' ')
                 .map((word, i) => (
@@ -1463,52 +1481,37 @@ export default function WebDevelopmentPage() {
                 ))}
             </blockquote>
 
-            <p className="mt-6 text-[11px] font-bold uppercase tracking-[.15em] text-[#B12025]">
-              Boutique hotel
-            </p>
-          </div>
+           <p className="mt-6 text-[11px] font-bold uppercase tracking-[.15em] text-[#B12025]">
+  Boutique hotel
+</p>
+</div>
 
-          <div className="mx-auto w-full max-w-[420px] -rotate-[2deg] rounded-[20px] border border-[#B12025]/20 bg-white p-7 shadow-[0_22px_55px_rgba(80,20,25,.06)]">
-            <div className="flex items-center justify-between border-b border-[#17191C]/10 pb-4">
-              <span className="text-[10px] font-bold uppercase tracking-[.15em] text-[#B12025]">
-                Sample booking receipt
-              </span>
+{/* RIGHT SIDE — TEAMWORK IMAGE */}
+<div className="
+  relative
+  mx-auto
+  aspect-square
+  w-full
+  max-w-[560px]
+  overflow-hidden
+  rounded-[22px]
+  shadow-[0_20px_60px_rgba(177,32,37,0.10)]
+  sm:rounded-[30px]
+  lg:ml-auto
+  lg:mr-0
+  lg:rounded-[40px]
+">
+  <Image
+    src="https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796031808/10.teamwork.jpg"
+    alt="FirstNotch Solutions teamwork"
+    fill
+    unoptimized
+    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 560px, 45vw"
+    className="object-cover object-center"
+  />
+</div>
 
-              <CalendarCheck2
-                size={18}
-                className="text-[#B12025]"
-              />
-            </div>
-
-            <h3 className="mt-7 text-[26px] font-semibold tracking-[-.05em]">
-              Booking received.
-            </h3>
-
-            <p className="mt-2 text-[12px] leading-6 text-[#17191C]/65">
-              A direct route from visitor to enquiry.
-            </p>
-
-            <div className="mt-5 space-y-3 border-y border-dashed border-[#17191C]/20 py-4 text-[12px]">
-              <div className="flex justify-between">
-                <span>Booking channel</span>
-                <strong>Direct</strong>
-              </div>
-
-              <div className="flex justify-between">
-                <span>Experience</span>
-                <strong>Mobile-ready</strong>
-              </div>
-            </div>
-
-            <p className="mt-6 inline-flex -rotate-[4deg] items-center gap-2 border-2 border-[#B12025] px-4 py-2 text-[14px] font-black uppercase tracking-[.13em] text-[#B12025]">
-              <Check size={17} />
-              Booked direct
-            </p>
-
-            <p className="mt-5 text-[10px] text-[#17191C]/50">
-              Illustration, not a real booking record
-            </p>
-          </div>
+          
         </div>
       </section>
 

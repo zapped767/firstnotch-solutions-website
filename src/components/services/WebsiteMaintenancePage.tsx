@@ -4,8 +4,10 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -22,7 +24,8 @@ import {
   TimerReset,
   Wrench,
 } from "lucide-react";
-import MaintenanceScrollHero from "../../components/services/Maintenancescrollhero";
+
+import { LampContainer } from "@/components/effects/lamp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -241,109 +244,79 @@ function MaintenanceCard({
   const Icon = item.Icon;
 
   return (
-    <article
-      data-maint-card
-      className="group relative min-h-[350px] sm:min-h-[390px]"
-    >
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          translate-x-[14px]
-          translate-y-[16px]
-          -skew-y-[4deg]
-          rounded-[26px]
-          border
-          border-[#B12025]/10
-          bg-[#B12025]/[0.025]
-          transition-all
-          duration-700
-          group-hover:translate-x-[8px]
-          group-hover:translate-y-[10px]
-          group-hover:border-[#B12025]/20
-        "
-      />
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          translate-x-[7px]
-          translate-y-[8px]
-          -skew-y-[4deg]
-          rounded-[26px]
-          border
-          border-[#17191C]/10
-          bg-white/70
-          shadow-[0_18px_50px_rgba(23,25,28,0.04)]
-          transition-all
-          duration-700
-          group-hover:translate-x-[4px]
-          group-hover:translate-y-[5px]
-        "
-      />
-
-      <div
-        className="
-          relative
-          z-10
-          flex
-          h-full
-          min-h-[350px]
-          -skew-y-[4deg]
-          flex-col
-          overflow-hidden
-          rounded-[26px]
-          border
-          border-[#17191C]/10
-          bg-white/95
-          p-6
-          shadow-[0_20px_60px_rgba(23,25,28,0.05)]
-          backdrop-blur-sm
-          transition-all
-          duration-700
-          ease-[cubic-bezier(0.22,1,0.36,1)]
-          hover:-translate-y-3
-          hover:skew-y-0
-          hover:border-[#B12025]/30
-          hover:shadow-[0_28px_80px_rgba(177,32,37,0.11)]
-          sm:min-h-[390px]
-          sm:p-8
-        "
-      >
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#17191C]/35">
-            {item.number} / 08
-          </span>
-
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#17191C]/10 bg-white text-[#B12025] transition-all duration-500 group-hover:bg-[#B12025] group-hover:text-white">
-            <ArrowUpRight size={16} />
-          </span>
+    <article className="group relative flex shrink-0 flex-col w-[290px] min-h-[240px] sm:w-[350px] sm:min-h-[250px] lg:w-[420px] lg:min-h-[260px] xl:w-[450px] rounded-[18px] border border-[#17191C]/10 bg-white p-5 sm:p-6 shadow-[0_8px_30px_rgba(23,25,28,0.04)] transition-colors duration-500 hover:border-[#B12025]/40">
+      <div className="flex items-center justify-between">
+        <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[12px] bg-[#B12025] text-white shadow-[0_8px_20px_rgba(177,32,37,0.15)]">
+          <Icon size={23} strokeWidth={1.8} />
         </div>
-
-        <div className="mt-9 flex h-[54px] w-[54px] items-center justify-center rounded-[17px] bg-[#B12025] text-white shadow-[0_12px_32px_rgba(177,32,37,0.18)] sm:mt-11">
-          <Icon size={24} strokeWidth={1.8} />
-        </div>
-
-        <div className="mt-auto pt-12">
-          <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#B12025]/70">
-            {item.tag}
-          </p>
-
-          <h3 className="mt-3 text-[24px] font-semibold leading-[1.08] tracking-[-0.045em] text-[#17191C]">
-            {item.title}
-          </h3>
-
-          <p className="mt-4 text-[12px] leading-[1.85] text-[#17191C]/60 sm:text-[13px]">
-            {item.description}
-          </p>
-        </div>
+        <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#17191C]/40">
+          {item.number} / 08
+        </span>
+      </div>
+      <div className="mt-6">
+        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#B12025]">{item.tag}</p>
+        <h3 className="mt-2 text-[21px] sm:text-[23px] font-semibold leading-[1.15] tracking-[-0.04em] text-[#17191C]">{item.title}</h3>
+        <p className="mt-3 text-[12px] sm:text-[13px] leading-[1.8] text-[#17191C]/65">{item.description}</p>
       </div>
     </article>
+  );
+}
+
+function MaintenanceCarousel() {
+  const [paused, setPaused] = useState(false);
+
+  return (
+    <div className="mt-8 min-w-0 lg:mt-12">
+      <div className="mb-3 flex justify-end motion-reduce:hidden">
+        <button
+          type="button"
+          onClick={() => setPaused((prev) => !prev)}
+          aria-pressed={paused}
+          className="rounded-full border border-[#B12025]/20 bg-white px-4 py-2 text-[11px] font-semibold text-[#B12025] transition-colors hover:bg-[#B12025] hover:text-white"
+        >
+          {paused ? "Resume scrolling" : "Pause scrolling"}
+        </button>
+      </div>
+      <div className="fns-maintenance-carousel relative w-full overflow-hidden motion-reduce:overflow-x-auto">
+        <div className={`fns-maintenance-track flex w-max items-stretch ${paused ? "fns-maintenance-paused" : ""}`}>
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1 ? true : undefined}
+              className={`flex shrink-0 items-stretch gap-4 py-4 pr-4 sm:gap-5 sm:pr-5 lg:gap-6 lg:pr-6 ${copy === 1 ? "motion-reduce:hidden" : ""}`}
+            >
+              {maintenanceServices.map((item) => (
+                <MaintenanceCard key={`${copy}-${item.number}`} item={item} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <style jsx>{`
+        .fns-maintenance-track {
+          animation: fns-maintenance-scroll 65s linear infinite;
+          will-change: transform;
+        }
+        .fns-maintenance-track.fns-maintenance-paused {
+          animation-play-state: paused;
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .fns-maintenance-carousel:hover .fns-maintenance-track {
+            animation-play-state: paused;
+          }
+        }
+        @keyframes fns-maintenance-scroll {
+          from { transform: translate3d(0, 0, 0); }
+          to { transform: translate3d(-50%, 0, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .fns-maintenance-track {
+            animation: none;
+            will-change: auto;
+          }
+        }
+      `}</style>
+    </div>
   );
 }
 
@@ -413,57 +386,6 @@ export default function WebsiteMaintenancePage() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const ctx = gsap.context(() => {
-        gsap.fromTo(
-          "[data-maint-eyebrow]",
-          { y: 14, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            ease: "power3.out",
-          },
-        );
-
-        gsap.fromTo(
-          "[data-maint-hero-word]",
-          {
-            yPercent: 120,
-            opacity: 0,
-          },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 1.05,
-            stagger: 0.055,
-            ease: "power4.out",
-            delay: 0.08,
-          },
-        );
-
-        gsap.fromTo(
-          "[data-maint-hero-copy]",
-          {
-            y: 24,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            stagger: 0.1,
-            ease: "power3.out",
-            delay: 0.35,
-          },
-        );
-
-        gsap.to("[data-maint-down]", {
-          y: 6,
-          duration: 0.7,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
         gsap.utils
           .toArray<HTMLElement>("[data-maint-heading]")
           .forEach((heading) => {
@@ -487,31 +409,6 @@ export default function WebsiteMaintenancePage() {
                   start: "top 90%",
                   end: "bottom 58%",
                   scrub: 0.65,
-                },
-              },
-            );
-          });
-
-        gsap.utils
-          .toArray<HTMLElement>("[data-maint-card]")
-          .forEach((card, index) => {
-            gsap.fromTo(
-              card,
-              {
-                y: 70 + (index % 2) * 24,
-                opacity: 0,
-                rotate: index % 2 === 0 ? -1.5 : 1.5,
-              },
-              {
-                y: 0,
-                opacity: 1,
-                rotate: 0,
-                duration: 0.9,
-                ease: "power3.out",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 92%",
-                  once: true,
                 },
               },
             );
@@ -625,13 +522,113 @@ export default function WebsiteMaintenancePage() {
       className="overflow-x-clip bg-white font-sans text-[#17191C]"
     >
       {/* =====================================================
-          01 — HERO (scroll-pinned, see MaintenanceScrollHero.tsx)
+          01 — HERO (21st.dev LAMP HERO)
       ===================================================== */}
 
-      <MaintenanceScrollHero onSeeIncluded={scrollToIncluded} />
+      <LampContainer className="min-h-[max(100svh,920px)] rounded-none">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{
+            delay: 0.2,
+            duration: 0.6,
+            ease: "easeInOut",
+          }}
+          className="text-center text-[9px] font-bold uppercase tracking-[0.23em] text-[#E5484D] sm:text-[11px]"
+        >
+          Website Maintenance
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0.5, y: 100 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{
+            delay: 0.3,
+            duration: 0.8,
+            ease: "easeInOut",
+          }}
+          className="mt-5 bg-gradient-to-br from-slate-100 to-slate-400 bg-clip-text py-2 text-center text-4xl font-medium tracking-tight text-transparent sm:text-5xl md:text-7xl"
+        >
+          Websites that stay
+          <br />
+          secure, fast and online.
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{
+            delay: 0.5,
+            duration: 0.8,
+            ease: "easeInOut",
+          }}
+          className="mt-4 max-w-[560px] text-center text-[12px] leading-[1.85] text-white/65 sm:text-[14px]"
+        >
+          Updates, security patches, backups and monitoring handled
+          every month by FirstNotch, with a short report so you
+          always know what changed.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{
+            delay: 0.65,
+            duration: 0.8,
+            ease: "easeInOut",
+          }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-3"
+        >
+          <button
+            type="button"
+            onClick={scrollToIncluded}
+            className="
+              inline-flex min-h-[48px] items-center justify-center gap-3
+              rounded-full bg-[#B12025] px-6 text-[12px] font-semibold
+              text-white transition-all duration-300
+              hover:-translate-y-[2px] hover:bg-[#C92C32]
+              hover:shadow-[0_14px_35px_rgba(177,32,37,0.35)]
+            "
+          >
+            See what is included
+            <ArrowDown size={16} />
+          </button>
+
+          <Link
+            href="/book-a-free-call"
+            className="
+              inline-flex min-h-[48px] items-center justify-center gap-3
+              rounded-full border border-white/25 px-6 text-[12px]
+              font-semibold text-white transition-all duration-300
+              hover:-translate-y-[2px] hover:bg-white/10
+            "
+          >
+            Book a free discovery call
+            <ArrowUpRight size={15} />
+          </Link>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.9, duration: 0.8 }}
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[10px] font-medium text-white/50 sm:text-[11px]"
+        >
+          {[
+            "Updates and security patches",
+            "Backups checked",
+            "Uptime monitoring",
+          ].map((point) => (
+            <span key={point} className="flex items-center gap-2">
+              <CheckCircle2 size={14} className="text-[#E5484D]" />
+              {point}
+            </span>
+          ))}
+        </motion.div>
+      </LampContainer>
 
       {/* =====================================================
-          02 — INCLUDED / GSAP CARDS
+          02 — INCLUDED / AUTO-SCROLLING CARDS
       ===================================================== */}
 
       <section
@@ -666,11 +663,7 @@ export default function WebsiteMaintenancePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
-            {maintenanceServices.map((item) => (
-              <MaintenanceCard key={item.title} item={item} />
-            ))}
-          </div>
+          <MaintenanceCarousel />
         </div>
       </section>
 
@@ -769,14 +762,30 @@ export default function WebsiteMaintenancePage() {
                 </span>
               </div>
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div
+  id="fns-maintenance-report-slider"
+  className="
+    mt-6 flex min-w-0 gap-3
+    overflow-x-auto snap-x snap-mandatory
+    scroll-smooth
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden
+    sm:grid sm:grid-cols-2
+    sm:overflow-visible sm:snap-none
+  "
+>
                 {reportMetrics.slice(0, 4).map((metric) => {
                   const Icon = metric.Icon;
 
                   return (
                     <article
                       key={metric.label}
-                      className="rounded-[18px] border border-[#17191C]/10 bg-white p-5"
+                      className="
+  w-full min-w-full shrink-0 snap-start
+  rounded-[18px] border border-[#17191C]/10
+  bg-white p-5
+  sm:min-w-0
+"
                     >
                       <div className="flex items-center justify-between">
                         <Icon size={19} className="text-[#B12025]" />
@@ -797,9 +806,41 @@ export default function WebsiteMaintenancePage() {
                     </article>
                   );
                 })}
+                             {/* PAGE SPEED - MOBILE SLIDER CARD */}
+                <article
+                  className="
+                    w-full min-w-full shrink-0 snap-start
+                    rounded-[18px] border border-[#17191C]/10
+                    bg-white p-5 sm:hidden
+                  "
+                >
+                  <div className="flex items-center justify-between">
+                    <Sparkles size={19} className="text-[#B12025]" />
+                    <Check size={15} className="text-[#B12025]" />
+                  </div>
+
+                  <p className="mt-8 text-[10px] font-medium uppercase tracking-[0.14em] text-[#17191C]/50">
+                    Page speed
+                  </p>
+
+                  <p className="mt-3 text-[26px] font-semibold tracking-tight text-[#B12025]">
+                    Stable
+                  </p>
+
+                  <p className="mt-2 text-[10px] leading-5 text-[#17191C]/50">
+                    Compared with the previous month
+                  </p>
+                </article>
               </div>
 
-              <article className="mt-3 rounded-[18px] border border-[#17191C]/10 bg-white p-5">
+              {/* PAGE SPEED - TABLET AND DESKTOP */}
+              <article
+                className="
+                  mt-3 hidden rounded-[18px]
+                  border border-[#17191C]/10
+                  bg-white p-5 sm:block
+                "
+              >
                 <div className="grid items-center gap-5 sm:grid-cols-[auto_1fr_auto]">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF0F0] text-[#B12025]">
                     <Sparkles size={18} />
@@ -809,6 +850,7 @@ export default function WebsiteMaintenancePage() {
                     <p className="text-[11px] font-semibold text-[#17191C]">
                       Page speed
                     </p>
+
                     <p className="mt-1 text-[10px] text-[#17191C]/45">
                       Compared with the previous month
                     </p>
@@ -821,7 +863,7 @@ export default function WebsiteMaintenancePage() {
               </article>
             </div>
 
-            <div className="relative min-h-[520px]">
+            <div className="relative hidden min-h-[520px] sm:block">
               <div
                 data-maint-parallax="0.25"
                 className="
@@ -886,7 +928,7 @@ export default function WebsiteMaintenancePage() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 gap-4 border-t border-[#17191C]/10 pt-7">
+          <div className="mt-5 grid grid-cols-3 gap-4 border-t border-[#17191C]/10 pt-4 sm:mt-10 sm:pt-7">
             {[
               ["85%", "client retention rate"],
               ["98%", "accuracy rate across client work"],
@@ -913,7 +955,7 @@ export default function WebsiteMaintenancePage() {
         id="maintenance-quote"
         className="
           overflow-hidden bg-[#17191C]
-          px-5 py-[90px] text-white
+         px-5 py-[40px] text-white
           sm:px-8 sm:py-[125px]
           lg:px-14 lg:py-[150px]
         "
@@ -923,7 +965,7 @@ export default function WebsiteMaintenancePage() {
             CLIENT EXPERIENCE
           </p>
 
-          <blockquote className="mx-auto mt-8 max-w-[1100px] text-[clamp(2rem,7vw,3.5rem)] font-semibold leading-[1.2] tracking-[-.055em] sm:text-[clamp(3rem,5vw,5.4rem)]">
+          <blockquote className="mx-auto mt-4 max-w-[1100px] text-[clamp(20px,5.5vw,26px)] font-semibold leading-[1.3] tracking-[-.04em] sm:mt-8 sm:leading-[1.2] sm:tracking-[-.055em] sm:text-[clamp(3rem,5vw,5.4rem)]">
             {"“Plugin updates and backups used to be nobody's job. Now they are done each month, and we get a list of what changed.”"
               .split(/\s+/)
               .map((word, index) => (
@@ -938,7 +980,7 @@ export default function WebsiteMaintenancePage() {
               ))}
           </blockquote>
 
-          <p className="mt-8 text-[10px] font-bold uppercase tracking-[.18em] text-[#E85B60]">
+          <p className="mt-4 text-[9px] font-bold uppercase tracking-[.18em] text-[#E85B60] sm:mt-8 sm:text-[10px]">
             SME WEBSITE CLIENT
           </p>
         </div>

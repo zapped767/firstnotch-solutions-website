@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import GlowHorizonFM from "@/components/effects/glow-horizon";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -337,7 +338,7 @@ export default function MaintenanceScrollHero({ onSeeIncluded }: Props) {
   const placeholderRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const segRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
-  const [active, setActive] = useState(0);
+
 
   // Preload every online hero image before the scroll sequence needs it.
   useEffect(() => {
@@ -365,14 +366,7 @@ export default function MaintenanceScrollHero({ onSeeIncluded }: Props) {
     };
   }, []);
 
-  // Background slideshow
-  useEffect(() => {
-    const id = window.setInterval(
-      () => setActive((a) => (a + 1) % SCENES.length),
-      4800,
-    );
-    return () => window.clearInterval(id);
-  }, []);
+  
 
   // Pinned scroll animation
   useEffect(() => {
@@ -556,63 +550,63 @@ ease: "power2.out",
     <section
       ref={sectionRef}
       aria-labelledby="maintenance-title"
-      className="relative w-full overflow-hidden bg-[#FAFAFA] text-[#17191C]"
-      style={{ height: "100svh" }}
+    className="relative h-[100svh] min-h-[720px] w-full overflow-hidden bg-[#FAFAFA] text-[#17191C] md:min-h-[650px]"
     >
       {/* INTRO LAYER: slideshow + first-screen copy (fades out on scroll) */}
       <div
         ref={headerRef}
         className="absolute inset-0 z-[1] will-change-transform"
       >
-        <div aria-hidden="true" className="absolute inset-0">
-          {SCENES.map((Scene, i) => (
-            <div
-              key={i}
-              className="absolute inset-0 will-change-[opacity,transform] transition-[opacity,transform] duration-[2200ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{
-                opacity: active === i ? 0.64 : 0,
-                transform: active === i ? "scale(1.045)" : "scale(1.085)",
-              }}
-            >
-              <Scene />
-            </div>
-          ))}
+        {/* FIRSTNOTCH GLOW HORIZON BACKGROUND */}
+<div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 overflow-hidden bg-[#17191C]"
+>
+  <GlowHorizonFM
+    variant="top"
+    className="inset-0"
+  />
 
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, rgba(250,250,250,.86) 0%, rgba(250,250,250,.68) 44%, rgba(250,250,250,.96) 100%)",
-            }}
-          />
-          
-        </div>
+  {/* SOFT RED AMBIENT LIGHT */}
+  <div
+    className="absolute inset-0"
+    style={{
+      background:
+        "radial-gradient(ellipse at 50% 0%, rgba(177,32,37,0.18), transparent 65%)",
+    }}
+  />
 
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 pb-[150px] pt-[100px] text-center sm:px-8 sm:pb-[250px] lg:pb-[290px]">
+  {/* CONTENT CONTRAST */}
+  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#17191C]/30 to-[#17191C]" />
+</div>
+
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 pb-[90px] pt-[88px] text-center sm:px-8 sm:pb-[130px] lg:pb-[170px]">
           <p
             data-maint-eyebrow
-            className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#B12025] sm:text-[11px]"
+            className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#FF999D] sm:text-[11px] sm:tracking-[0.25em]"
           >
             Website maintenance services in Sri Lanka
           </p>
 
           <h1
             id="maintenance-title"
-            className="mx-auto mt-5 max-w-[1200px] text-[clamp(2.4rem,7.4vw,6.2rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-[#B12025] sm:mt-7"
+            className="mx-auto mt-5 max-w-[1100px] text-[clamp(30px,6.5vw,92px)] font-semibold leading-[1.06] tracking-[-0.055em] text-white sm:mt-7"
           >
-            <RisingWords text="Your Website Kept Secure and Online." />
+            Your Website Kept
+<br className="hidden md:block" />{" "}
+Secure and Online.
           </h1>
 
           <p
             data-maint-hero-copy
-            className="mx-auto mt-4 max-w-[900px] text-[clamp(1.15rem,3vw,2.2rem)] font-semibold leading-[1.15] tracking-[-0.04em] text-[#B12025]"
+            className="mx-auto mt-4 max-w-[900px] text-[clamp(16px,2.5vw,32px)] font-medium leading-[1.25] tracking-[-0.035em] text-[#FF999D]"
           >
             With a short report each month.
           </p>
 
           <p
             data-maint-hero-copy
-            className="mx-auto mt-6 hidden max-w-[640px] text-[14px] leading-[1.85] text-[#17191C]/62 sm:block"
+            className="mx-auto mt-4 max-w-[680px] text-[11px] leading-[1.65] text-white/65 sm:mt-6 sm:text-[14px] sm:leading-[1.85]"
           >
             Website software goes out of date, updates can fail, security
             notices appear and small changes build up. FirstNotch handles the
@@ -621,11 +615,11 @@ ease: "power2.out",
 
           <div
             data-maint-hero-copy
-            className="mt-7 flex flex-wrap items-center justify-center gap-3"
+            className="mt-5 flex w-full flex-col items-center justify-center gap-2 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3"
           >
             <a
               href="#contact"
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-full bg-[#B12025] px-6 text-[12px] font-semibold text-white transition hover:bg-[#981A1F]"
+              className="inline-flex min-h-[44px] w-full max-w-[245px] items-center justify-center gap-2 rounded-full bg-[#B12025] px-5 text-[11px] font-semibold text-white transition hover:bg-[#981A1F] sm:min-h-[50px] sm:w-auto sm:max-w-none sm:px-7 sm:text-[12px]"
             >
               Book a free discovery call
               <ArrowUpRight size={16} />
@@ -634,7 +628,7 @@ ease: "power2.out",
             <button
               type="button"
               onClick={handleSeeIncluded}
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-[#B12025]/20 bg-white px-6 text-[12px] font-semibold text-[#B12025] transition hover:border-[#B12025]"
+              className="inline-flex min-h-[44px] w-full max-w-[245px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white px-5 text-[11px] font-semibold text-[#B12025] transition hover:bg-[#FFE9E9] sm:min-h-[50px] sm:w-auto sm:max-w-none sm:px-7 sm:text-[12px]"
             >
               See what is included
               <ArrowDown data-maint-down size={16} />
@@ -644,7 +638,7 @@ ease: "power2.out",
       </div>
 
       {/* HEADLINE THAT ASSEMBLES ON SCROLL */}
-      <div className="absolute inset-0 z-[5] flex items-center justify-center px-5">
+      <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center px-5">
         <h2 className="max-w-[90vw] text-center text-[clamp(1.5rem,4.6vw,4.4rem)] font-semibold leading-[1.28] tracking-[-0.05em] text-[#17191C] md:max-w-[85vw] md:leading-[1.2]">
           {HEADLINE.map((seg, i) => (
             <React.Fragment key={i}>

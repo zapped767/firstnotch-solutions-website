@@ -626,12 +626,8 @@ export default function WebCosmosHero() {
           style={{ visibility: 'hidden' }}
           aria-hidden="true"
         >
-          <div className="wch-menu-icon">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="wch-vertical-text">WEB</div>
+         
+         
         </div>
 
         {/* Text stages */}
@@ -672,25 +668,7 @@ export default function WebCosmosHero() {
           })}
         </div>
 
-        {/* Scroll indicator */}
-        <div
-          ref={scrollUiRef}
-          className="wch-scroll"
-          style={{ visibility: 'hidden' }}
-          aria-hidden="true"
-        >
-          <div className="wch-scroll-text">SCROLL</div>
-          <div className="wch-track">
-            <div
-              className="wch-fill"
-              style={{ width: `${scrollProgress * 100}%` }}
-            />
-          </div>
-          <div className="wch-counter">
-            {String(currentSection + 1).padStart(2, '0')} /{' '}
-            {String(TOTAL).padStart(2, '0')}
-          </div>
-        </div>
+        
       </div>
     </section>
   );
@@ -894,9 +872,13 @@ const css = `
   .wch-content { padding: 88px 20px 110px 44px; }
   .wch-track { width: 64px; }
   .wch-scroll { bottom: 24px; gap: 12px; }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .wch-glow { filter: blur(90px); }
+  .wch-title {
+    font-size: clamp(28px, 8.5vw, 48px);
+  }
+
+  .wch-word {
+    white-space: nowrap;
+  }
 }
 `;

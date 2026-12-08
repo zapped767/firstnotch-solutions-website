@@ -750,7 +750,7 @@ export default function ITSupportPage() {
   fontWeight={900}
   scrollLength={1.8}
   interactive
-  enterLabel="Enter IT support"
+  enterLabel=""
   className="w-full"
   style={{
     '--gp-paper': '#FFFFFF',
