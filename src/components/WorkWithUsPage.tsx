@@ -76,66 +76,328 @@ const culture = [
   },
 ];
 
-type Category =
-  | 'Customer'
-  | 'Data'
-  | 'Marketing'
-  | 'Sales';
+type Category = 'Marketing' | 'Sales' | 'HR';
 
 type Role = {
-  slug: string;
-  title: string;
-  category: Category;
-  summary: string;
+  slug: string; title: string; category: Category; summary: string;
+  experience: string; hours: string; location: string; department: string;
+  overview: string[]; sections: { heading: string; items: string[] }[];
 };
 
 const roles: Role[] = [
   {
-    slug: 'customer-support-executive',
-    title: 'Customer Support Executive',
-    category: 'Customer',
-    summary:
-      'Answer calls, emails and live chat for client businesses.',
+    "slug": "bpo-manager-business-development",
+    "title": "BPO Manager (Business Development)",
+    "category": "Sales",
+    "summary": "Drive BPO revenue growth, acquire new clients and close high-value deals.",
+    "experience": "5+ years",
+    "hours": "10 AM – 7 PM",
+    "location": "Colombo 04",
+    "department": "",
+    "overview": [
+      "We are seeking a results-driven and highly motivated BPO Manager – Business Development to drive new business acquisition and revenue growth for our BPO services. The ideal candidate is a proactive sales hunter with a proven track record of generating new business opportunities from scratch, building strong client relationships, and closing high-value deals.",
+      "This role involves identifying and targeting prospective clients, generating leads through multiple channels, managing the sales pipeline, delivering compelling proposals and presentations, negotiating contracts, and securing new business partnerships. The successful candidate will focus on expanding the company's client portfolio and achieving ambitious growth targets within local and international markets."
+    ],
+    "sections": [
+      {
+        "heading": "Business Development & Lead Generation",
+        "items": [
+          "Identify, research, and target potential clients requiring BPO services.",
+          "Generate qualified leads through cold calling, email outreach, LinkedIn networking, referrals, and industry events.",
+          "Build and maintain a robust sales pipeline of prospective clients.",
+          "Develop and execute strategic plans to achieve business growth and revenue targets.",
+          "Continuously monitor market trends, competitor activities, and emerging opportunities."
+        ]
+      },
+      {
+        "heading": "Client Acquisition & Sales",
+        "items": [
+          "Initiate and manage sales conversations with CEOs, business owners, directors, and decision-makers.",
+          "Conduct discovery meetings to understand client needs and business challenges.",
+          "Present BPO service offerings and customized solutions to prospective clients.",
+          "Prepare and deliver compelling proposals, business presentations, and commercial quotations.",
+          "Lead contract negotiations and successfully close deals.",
+          "Achieve monthly, quarterly, and annual sales KPIs and revenue targets."
+        ]
+      },
+      {
+        "heading": "Relationship Management",
+        "items": [
+          "Build long-term relationships with new clients and stakeholders.",
+          "Ensure a seamless transition from sales to operations during client onboarding.",
+          "Maintain regular communication with clients to identify opportunities for additional business.",
+          "Represent the company professionally at industry events, conferences, and networking activities."
+        ]
+      },
+      {
+        "heading": "Sales Management & Reporting",
+        "items": [
+          "Maintain accurate records of sales activities, pipeline progress, and forecasts using CRM systems.",
+          "Track and report key sales metrics, conversion rates, and revenue performance.",
+          "Prepare regular business development reports for management.",
+          "Collaborate with marketing and operations teams to develop effective growth strategies."
+        ]
+      },
+      {
+        "heading": "Required Qualifications",
+        "items": [
+          "Bachelor’s degree in business administration, Marketing, Sales, Management, or a related field.",
+          "Minimum 5+ years of experience in Business Development, Sales, or Client Acquisition within the BPO, outsourcing, IT services, or related industry.",
+          "Proven experience in generating new business and closing high-value deals.",
+          "Strong understanding of BPO services and outsourcing business models.",
+          "Demonstrated success in meeting or exceeding sales targets."
+        ]
+      },
+      {
+        "heading": "Required Skills & Competencies",
+        "items": [
+          "Strong hunter mentality with a passion for generating new business.",
+          "Excellent prospecting, lead generation, and pipeline management skills.",
+          "Exceptional communication, presentation, and negotiation abilities.",
+          "Ability to engage and influence C-level executives and business owners.",
+          "Strong commercial acumen and strategic thinking.",
+          "Proficiency in CRM systems and Microsoft Office applications.",
+          "Self-motivated, target-oriented, and results-driven.",
+          "Excellent networking and relationship-building capabilities.",
+          "Ability to work independently and manage multiple opportunities simultaneously."
+        ]
+      }
+    ]
   },
   {
-    slug: 'data-analyst',
-    title: 'Data Analyst',
-    category: 'Data',
-    summary:
-      'Prepare and check data and reports for client accounts.',
+    "slug": "social-media-content-creator",
+    "title": "Social Media Content Creator",
+    "category": "Marketing",
+    "summary": "Create engaging graphics, videos and social content for company and client brands.",
+    "experience": "1+ year",
+    "hours": "10 AM – 7 PM",
+    "location": "Colombo office",
+    "department": "",
+    "overview": [
+      "We are seeking a creative and passionate Social Media Content Creator to develop engaging, innovative, and high-quality content that strengthens the online presence of both our company and our clients. This role is responsible for planning, creating, and managing content across various social media platforms, including Facebook, Instagram, LinkedIn, TikTok, and other digital channels.",
+      "The ideal candidate should possess strong content creation skills, a keen eye for design, and experience in creating videos, reels, graphics, and compelling captions that resonate with target audiences. Staying up to date with social media trends, platform updates, and audience behaviour is essential to ensure content remains relevant and impactful.",
+      "This position focuses on creating content for company and client brands and is not an influencer or personal-branding role."
+    ],
+    "sections": [
+      {
+        "heading": "Content Creation & Management",
+        "items": [
+          "Create engaging content for social media platforms including Facebook, Instagram, LinkedIn, TikTok, and other relevant channels.",
+          "Develop creative content concepts aligned with brand objectives and marketing campaigns.",
+          "Design and produce graphics, videos, reels, stories, and other visual content.",
+          "Write compelling captions, copy, and social media content tailored to different audiences and platforms.",
+          "Ensure all content maintains brand consistency and quality standards."
+        ]
+      },
+      {
+        "heading": "Content Planning & Strategy",
+        "items": [
+          "Develop and maintain monthly content calendars for company and client accounts.",
+          "Plan content campaigns that support brand awareness, audience engagement, and lead generation objectives.",
+          "Research industry trends, competitor activities, and audience preferences to generate fresh content ideas.",
+          "Identify opportunities to capitalize on trending topics and digital marketing trends."
+        ]
+      },
+      {
+        "heading": "Social Media Management",
+        "items": [
+          "Schedule and publish content across social media platforms.",
+          "Monitor content performance and audience engagement.",
+          "Respond to comments, messages, and inquiries when required.",
+          "Track key performance metrics and provide regular content performance reports."
+        ]
+      },
+      {
+        "heading": "Collaboration & Brand Development",
+        "items": [
+          "Work closely with the marketing team to align content with business goals and campaign objectives.",
+          "Coordinate with designers, videographers, and other stakeholders when needed.",
+          "Support branding initiatives for both internal and client projects.",
+          "Contribute innovative ideas to enhance social media performance and audience growth."
+        ]
+      },
+      {
+        "heading": "Required Qualifications",
+        "items": [
+          "Diploma or Bachelor's Degree in Marketing, Digital Marketing, Mass Communication, Multimedia, Graphic Design, or a related field.",
+          "Minimum 1 year of experience in social media content creation, digital marketing, or a similar role.",
+          "Experience managing content across multiple social media platforms.",
+          "Portfolio showcasing social media content, graphic design, and/or video editing work."
+        ]
+      },
+      {
+        "heading": "Required Skills & Competencies",
+        "items": [
+          "Strong creative thinking and storytelling abilities.",
+          "Excellent written and verbal communication skills.",
+          "Proficiency in graphic design tools such as Canva, Adobe Photoshop, Illustrator, or similar software.",
+          "Experience with video editing tools such as CapCut, Adobe Premiere Pro, After Effects or similar platforms.",
+          "Knowledge of current social media trends, algorithms, and best practices.",
+          "Strong understanding of Facebook, Instagram, LinkedIn, TikTok, and other social media platforms.",
+          "Ability to manage multiple brands and projects simultaneously.",
+          "Strong attention to detail and organizational skills.",
+          "Ability to work independently and collaboratively within a team environment."
+        ]
+      },
+      {
+        "heading": "Preferred Qualifications",
+        "items": [
+          "Experience working with agency clients or managing multiple brand accounts.",
+          "Knowledge of social media analytics and performance reporting.",
+          "Basic photography, videography, and content production skills.",
+          "Familiarity with paid social media campaigns and digital advertising."
+        ]
+      }
+    ]
   },
   {
-    slug: 'digital-marketing-associate',
-    title: 'Digital Marketing Associate',
-    category: 'Marketing',
-    summary:
-      'Plan and run online marketing work, such as social media posts and ads.',
+    "slug": "business-development-executive",
+    "title": "Business Development Executive",
+    "category": "Sales",
+    "summary": "Build international client relationships and convert new sales opportunities into partnerships.",
+    "experience": "1–3 years / eligible fresh graduates",
+    "hours": "11 AM – 8 PM",
+    "location": "Colombo office",
+    "department": "Retention",
+    "overview": [
+      "We are seeking a dynamic and motivated Business Development Executive to support the growth of our business by building strong relationships with international clients and identifying new sales opportunities. As the bridge between our company and prospective clients, you will play a key role in understanding client needs, nurturing relationships, managing accounts, and converting opportunities into successful business partnerships.",
+      "This position is ideal for an ambitious individual with excellent communication and interpersonal skills, a proactive mindset, and a strong desire to learn and grow in a fast-paced, client-focused environment."
+    ],
+    "sections": [
+      {
+        "heading": "Business Development & Sales",
+        "items": [
+          "Identify and pursue new business opportunities in international markets.",
+          "Generate and qualify leads through prospecting, networking, referrals, email outreach, LinkedIn, and other sales channels.",
+          "Engage with prospective clients to understand their business requirements and present suitable solutions.",
+          "Assist in preparing proposals, quotations, presentations, and sales documentation.",
+          "Support negotiations and contribute to closing new business deals.",
+          "Achieve individual sales targets and contribute to overall business growth objectives."
+        ]
+      },
+      {
+        "heading": "Client Relationship Management",
+        "items": [
+          "Build and maintain strong relationships with existing and prospective clients.",
+          "Act as a key point of contact for client inquiries and communication.",
+          "Understand client needs and ensure appropriate solutions are delivered.",
+          "Maintain regular follow-ups to strengthen client relationships and identify future opportunities.",
+          "Ensure a positive client experience throughout the sales and onboarding process."
+        ]
+      },
+      {
+        "heading": "Account Management & Coordination",
+        "items": [
+          "Manage assigned client accounts and ensure smooth communication between clients and internal teams.",
+          "Coordinate with operations and other departments to ensure service delivery meets client expectations.",
+          "Monitor client satisfaction and proactively address concerns or issues.",
+          "Identify opportunities for account growth and upselling additional services."
+        ]
+      },
+      {
+        "heading": "Market Research & Reporting",
+        "items": [
+          "Conduct market research to identify industry trends, competitor activities, and potential business opportunities.",
+          "Maintain accurate records of client interactions, sales activities, and pipeline updates in CRM systems.",
+          "Prepare regular sales reports and updates for management.",
+          "Track and report on key business development metrics and performance indicators."
+        ]
+      },
+      {
+        "heading": "Required Qualifications",
+        "items": [
+          "Bachelor's Degree or Diploma in Business Administration, Marketing, Management, International Business, or a related field.",
+          "1-3 years of experience in Business Development, Sales, Client Relations, or a similar role.",
+          "Experience working with international clients is an advantage.",
+          "Fresh graduates with exceptional communication skills and a strong interest in sales are encouraged to apply."
+        ]
+      },
+      {
+        "heading": "Required Skills & Competencies",
+        "items": [
+          "Excellent verbal and written communication skills in English.",
+          "Strong relationship-building and interpersonal skills.",
+          "Confidence in interacting with international clients and business professionals.",
+          "Strong negotiation and persuasion abilities.",
+          "Proactive, self-motivated, and goal-oriented mindset.",
+          "Ability to identify opportunities and convert them into business outcomes.",
+          "Strong organizational and time-management skills.",
+          "Ability to work independently as well as collaboratively within a team.",
+          "Proficiency in Microsoft Office and CRM systems is an advantage.",
+          "Willingness to learn and adapt in a fast-paced business environment."
+        ]
+      }
+    ]
   },
   {
-    slug: 'business-development-executive',
-    title: 'Business Development Executive',
-    category: 'Sales',
-    summary:
-      'Find new clients and look after the first conversations with them.',
-  },
+    "slug": "senior-hr-executive",
+    "title": "Senior HR Executive",
+    "category": "HR",
+    "summary": "Manage recruitment, employee relations, HR operations and compliance.",
+    "experience": "2–4 years",
+    "hours": "10 AM – 7 PM",
+    "location": "Colombo office",
+    "department": "",
+    "overview": [],
+    "sections": [
+      {
+        "heading": "Key responsibilities",
+        "items": [
+          "Manage end-to-end recruitment: job postings, screening, interviews, offers and onboarding",
+          "Maintain employee records and HR documentation",
+          "Administer payroll inputs, leave, attendance and benefits",
+          "Handle employee relations, grievances and disciplinary processes",
+          "Ensure compliance with Sri Lankan labour laws and company policies",
+          "Coordinate performance appraisals and training programmes",
+          "Support employee engagement and retention initiatives",
+          "Prepare HR reports and analytics for management"
+        ]
+      },
+      {
+        "heading": "Requirements",
+        "items": [
+          "Degree or HND in HR Management, Business or a related field",
+          "2-4 years of HR experience, ideally in a similar role",
+          "Sound knowledge of Sri Lankan labour legislation",
+          "Strong communication, negotiation and conflict-resolution skills",
+          "Proficiency in MS Office and HRIS tools",
+          "High level of confidentiality and professionalism"
+        ]
+      },
+      {
+        "heading": "Preferred",
+        "items": [
+          "Professional HR qualification (e.g. CIPM)",
+          "Experience in a fast-paced or growing company"
+        ]
+      }
+    ]
+  }
 ];
 
-const categories: Array<'All' | Category> = [
-  'All',
-  'Customer',
-  'Data',
-  'Marketing',
-  'Sales',
-];
+// Animated illustrations for the four career cards.
+const ROLE_GIFS: Record<string, string> = {
+  'bpo-manager-business-development':
+  'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796878751/Animated_Businessman_Superhero_Cape_Loop.gif',
+    
+  'social-media-content-creator':
+    'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796879330/Animated_Office_Worker_Typing_at_Desk.gif',
+  'business-development-executive':
+    'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796878807/Animated_Businessman_Pointing_Gesture.gif',
+  'senior-hr-executive':
+    'https://res.cloudinary.com/firstnotchsolutions/image/upload/v1796878751/Flying_Business_Superhero_Animation.gif',
+};
+
+const categories: Array<'All' | Category> = ['All', 'Sales', 'Marketing', 'HR'];
 
 const faqs = [
   {
     q: 'Do I need experience?',
-    a: 'Not for every role. Customer Support Executive roles are open to school leavers and graduates.',
+    a: 'Experience requirements vary by role. Fresh graduates with exceptional communication skills and a strong interest in sales are encouraged to apply for the Business Development Executive role.',
   },
   {
     q: 'What are the working hours?',
-    a: 'Office hours are 10am to 7pm, Monday to Friday. Some client accounts need different shifts, and this is explained before an offer is made.',
+    a: 'The listed roles work Monday to Friday. Business Development Executive hours are 11am to 8pm; the other listed roles work 10am to 7pm.',
   },
   {
     q: 'Is the work in the office or from home?',
@@ -176,8 +438,7 @@ const quizQuestions: {
   {
     title: 'What do you enjoy most?',
     choices: [
-      { label: 'Helping people', category: 'Customer' },
-      { label: 'Working with numbers', category: 'Data' },
+      { label: 'Supporting employees', category: 'HR' },
       { label: 'Creating content', category: 'Marketing' },
       { label: 'Meeting new people', category: 'Sales' },
     ],
@@ -185,8 +446,7 @@ const quizQuestions: {
   {
     title: 'What kind of task sounds interesting?',
     choices: [
-      { label: 'Resolving an enquiry', category: 'Customer' },
-      { label: 'Checking a report', category: 'Data' },
+      { label: 'Coordinating recruitment', category: 'HR' },
       { label: 'Planning a campaign', category: 'Marketing' },
       { label: 'Introducing a service', category: 'Sales' },
     ],
@@ -194,8 +454,7 @@ const quizQuestions: {
   {
     title: 'Which skill would you like to build?',
     choices: [
-      { label: 'Communication', category: 'Customer' },
-      { label: 'Analysis', category: 'Data' },
+      { label: 'People management', category: 'HR' },
       { label: 'Digital creativity', category: 'Marketing' },
       { label: 'Client relationships', category: 'Sales' },
     ],
@@ -569,7 +828,7 @@ export default function WorkWithUsPage() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setSelectedRole(null);
+        closeRole();
       }
 
       if (
@@ -697,8 +956,7 @@ export default function WorkWithUsPage() {
         Category,
         number
       > = {
-        Customer: 0,
-        Data: 0,
+        HR: 0,
         Marketing: 0,
         Sales: 0,
       };
@@ -1097,12 +1355,7 @@ export default function WorkWithUsPage() {
             data-wu-in
            className="mt-3 max-w-[760px] text-[9px] leading-[1.7] text-white/70 sm:mt-6 sm:text-[14px] sm:leading-8"
           >
-            These BPO roles are listed in the
-            FirstNotch careers brief.
-            Each is full time and based at
-            the Colombo office. Confirm
-            current vacancy status with
-            the careers team before applying.
+            Explore opportunities across business development, marketing and human resources. All listed roles are full-time and onsite. Review the requirements before applying.
           </p>
 
           {/* JOB FILTERS */}
@@ -1110,7 +1363,7 @@ export default function WorkWithUsPage() {
           <div
             role="group"
             aria-label="Filter job categories"
-            className="mt-9 hidden flex-wrap gap-2 sm:flex"
+            className="mt-6 flex flex-wrap gap-2 sm:mt-9"
           >
             {categories.map((category) => (
               <button
@@ -1140,7 +1393,7 @@ export default function WorkWithUsPage() {
               <article
                 key={role.slug}
                 id={role.slug}
-               data-mobile-card className={`group relative min-h-[185px] w-[78vw] shrink-0 snap-start scroll-mt-[130px] overflow-hidden rounded-[20px] border p-4 sm:min-h-[315px] sm:w-auto sm:rounded-[28px] sm:p-10 ${
+               data-mobile-card className={`group relative isolate min-h-[185px] w-[78vw] shrink-0 snap-start scroll-mt-[130px] overflow-hidden rounded-[20px] border p-4 sm:min-h-[315px] sm:w-auto sm:rounded-[28px] sm:p-10 ${
                   suggested === role.category
                     ? 'border-white bg-[#B12025]'
                     : 'border-white/20 bg-[#25282C]'
@@ -1148,7 +1401,7 @@ export default function WorkWithUsPage() {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[13px] text-white/55">
-                    0{roles.indexOf(role) + 1}/04
+                    {String(roles.indexOf(role) + 1).padStart(2, '0')}/{String(roles.length).padStart(2, '0')}
                   </span>
 
                   <span className="rounded-full border border-white/25 px-3 py-1.5 text-[10px]">
@@ -1161,13 +1414,18 @@ export default function WorkWithUsPage() {
                     {role.title}
                   </h3>
 
+                  <div className="relative z-10 pr-[100px] sm:pr-[120px] xl:pr-[180px]">
                  <p className="mt-3 max-w-[510px] text-[9px] leading-[1.65] text-white/75 sm:mt-4 sm:text-[13px] sm:leading-7">
                     {role.summary}
                   </p>
+                  <div className="mt-4 flex flex-wrap gap-2 text-[11px] text-white/90">
+                    {[role.experience, role.hours, ...(role.department ? [role.department] : [])].map(item => <span key={item} className="rounded-full border border-white/20 px-3 py-1.5">{item}</span>)}
+                  </div>
 
                   <p className="mt-3 text-[8px] text-white/60 sm:mt-4 sm:text-[11px]">
-                    Full time · Colombo office
+                    Full time · {role.location} · Onsite
                   </p>
+                  </div>
                 </div>
 
                 <button
@@ -1175,11 +1433,27 @@ export default function WorkWithUsPage() {
                   onClick={() =>
                     openRole(role)
                   }
-                className="mt-5 inline-flex items-center gap-1.5 border-b border-white/40 pb-1.5 text-[9px] font-semibold transition group-hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:mt-8 sm:gap-2 sm:pb-2 sm:text-[12px]"
+                className="relative z-10 mt-5 inline-flex items-center gap-1.5 border-b border-white/40 pb-1.5 text-[9px] font-semibold transition group-hover:border-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:mt-8 sm:gap-2 sm:pb-2 sm:text-[12px]"
                 >
                   View role & apply
                   <ArrowUpRight size={17} />
                 </button>
+
+                {/* ROLE ANIMATION — bottom-right corner */}
+                {ROLE_GIFS[role.slug] && (
+                  <div aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 z-0 h-[100px] w-[100px] sm:bottom-4 sm:right-4 sm:h-[120px] sm:w-[120px] xl:h-[180px] xl:w-[180px] motion-reduce:hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={ROLE_GIFS[role.slug]}
+                      alt=""
+                      width={180}
+                      height={180}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain object-bottom"
+                    />
+                  </div>
+                )}
 
                 <div
                   aria-hidden="true"
@@ -1782,10 +2056,7 @@ export default function WorkWithUsPage() {
 
     
 
-      {/* SHARED SITE FOOTER — MOBILE ONLY */}
-      <div className="sm:hidden">
-        <Footer />
-      </div>
+    
 
       {/* ==============================================
           JOB DETAILS DRAWER
@@ -1808,66 +2079,28 @@ export default function WorkWithUsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="wu-drawer-title"
-            className="relative z-10 flex h-full w-full max-w-[570px] flex-col overflow-y-auto bg-white p-7 text-[#17191C] shadow-2xl sm:p-11"
+            className="relative z-10 flex h-full w-full max-w-[760px] flex-col overflow-hidden bg-white text-[#17191C] shadow-2xl"
           >
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={closeRole}
-              aria-label="Close job details"
-              className="ml-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#fff0f0] text-[#B12025]"
-            >
-              <X size={23} />
-            </button>
-
-            <p className="mt-9 text-[11px] font-semibold uppercase tracking-[.18em] text-[#B12025]">
-              {selectedRole.category} / COLOMBO OFFICE
-            </p>
-
-            <h2
-              id="wu-drawer-title"
-              className="mt-5 text-[clamp(2.35rem,4.2vw,4.5rem)] font-semibold leading-[1.11] tracking-[-.06em]"
-            >
-              {selectedRole.title}
-            </h2>
-
-            <p className="mt-5 text-[14px] leading-8 text-[#17191C]/70">
-              {selectedRole.summary}
-            </p>
-
-            <div className="mt-8 border-y border-[#B12025]/15 py-6">
-              <p className="text-[13px] font-semibold">
-                Full time · Colombo office · Office based
-              </p>
-
-              <p className="mt-4 text-[13px] leading-7 text-[#17191C]/65">
-                Detailed requirements are to be
-                confirmed by FirstNotch HR.
-                Good English is needed for
-                every role; additional languages
-                depend on the account.
-              </p>
+            <header className="flex shrink-0 items-center justify-between border-b border-black/10 px-6 py-4 sm:px-9">
+              <span className="text-[11px] font-semibold uppercase tracking-[.18em] text-[#B12025]">FirstNotch / Careers</span>
+              <button ref={closeRef} type="button" onClick={closeRole} aria-label="Close job details" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fff0f0] text-[#B12025]"><X size={22} /></button>
+            </header>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-7 sm:px-9 sm:py-9">
+              <p className="text-[11px] font-semibold uppercase tracking-[.16em] text-[#B12025]">{selectedRole.category}{selectedRole.department && ` / ${selectedRole.department}`}</p>
+              <h2 id="wu-drawer-title" className="mt-3 text-[32px] font-semibold leading-[1.12] tracking-[-.045em] sm:text-[46px]">{selectedRole.title}</h2>
+              <p className="mt-4 text-[14px] leading-7 text-[#17191C]/75">{selectedRole.summary}</p>
+              <div className="mt-6 grid grid-cols-2 gap-3 rounded-[20px] bg-[#fff5f5] p-4 sm:p-6">
+                {[["Location", selectedRole.location], ["Employment", "Full time · Onsite"], ["Experience", selectedRole.experience], ["Schedule", `Mon–Fri · ${selectedRole.hours}`]].map(([label, value]) => (
+                  <div key={label}><p className="text-[10px] font-semibold uppercase tracking-wider text-[#B12025]">{label}</p><p className="mt-1 text-[13px] font-medium leading-6">{value}</p></div>
+                ))}
+              </div>
+              {selectedRole.overview.length > 0 && <section className="mt-8"><h3 className="text-[21px] font-semibold">Job overview</h3>{selectedRole.overview.map(paragraph => <p key={paragraph} className="mt-3 text-[14px] leading-7 text-[#17191C]/75">{paragraph}</p>)}</section>}
+              {selectedRole.sections.map(section => <section key={section.heading} className="mt-7 border-t border-black/10 pt-6"><h3 className="text-[19px] font-semibold tracking-tight">{section.heading}</h3><ul className="mt-4 space-y-3">{section.items.map(item => <li key={item} className="flex gap-3 text-[13px] leading-6 text-[#17191C]/80"><CheckCircle2 size={16} className="mt-1 shrink-0 text-[#B12025]"/><span>{item}</span></li>)}</ul></section>)}
             </div>
-
-            <p className="mt-6 text-[13px] leading-7 text-[#17191C]/65">
-              Send your CV by email with the job
-              title in the subject line. Attach
-              your CV in your email application
-              before sending.
-            </p>
-
-            <a
-              href={mailto(selectedRole.title)}
-              className="mt-9 inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#B12025] px-7 text-[13px] font-semibold text-white"
-            >
-              Apply by email
-              <ArrowUpRight size={18} />
-            </a>
-
-            <p className="mt-5 text-[11px] text-[#17191C]/55">
-              Email is not sent automatically.
-              Your email application will open.
-            </p>
+            <footer className="shrink-0 border-t border-black/10 bg-white px-6 py-4 sm:px-9">
+              <a href={mailto(selectedRole.title)} className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#B12025] px-6 text-[13px] font-semibold text-white hover:bg-[#94191e]">Apply by email <ArrowUpRight size={17}/></a>
+              <p className="mt-2 text-center text-[11px] leading-5 text-[#17191C]/65">Your email app will open. Attach your CV before sending.</p>
+            </footer>
           </aside>
         </div>
       )}
