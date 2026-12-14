@@ -34,7 +34,7 @@ useEffect(() => {
       }
     },
     {
-      rootMargin: '1200px 0px',
+      rootMargin: '4000px 0px',
     }
   );
 
