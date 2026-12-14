@@ -33824,10 +33824,13 @@ document.addEventListener("gestureend", o => preventZoom(o));
 
 // Append to the locally built ES module; private research only.
 ;(() => {
-  const allowed = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
+const allowedOrigin = window.location.origin;
   let progress=0, origin=null, previousY=NaN, settled=0, lastReply=0;
   window.addEventListener('message', event => {
-    if(event.source!==window.parent || !allowed.test(event.origin)) return;
+  if (
+  event.source !== window.parent ||
+  event.origin !== allowedOrigin
+) return;
     if(event.data?.type!=='fn-space-progress' || !Number.isFinite(event.data.progress)) return;
     origin=event.origin; progress=Math.max(0,Math.min(1,event.data.progress));
   });
