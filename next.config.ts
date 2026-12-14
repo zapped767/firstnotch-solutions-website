@@ -1,8 +1,16 @@
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+
+  outputFileTracingIncludes: {
+    "/api/firstnotch-space": [
+      "./.firstnotch-space-local/runtime/**/*",
+    ],
+    "/api/firstnotch-space/**": [
+      "./.firstnotch-space-local/runtime/**/*",
+    ],
+  },
 
   images: {
     remotePatterns: [

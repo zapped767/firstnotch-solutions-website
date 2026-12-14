@@ -20,9 +20,43 @@ export default function ImmersiveSpaceLocal() {
   const progress = useRef(0);
   const entryEnd = useRef(0.045);
   const [enabled, setEnabled] = useState(false);
-  const [ready, setReady] = useState(false);
+const [ready, setReady] = useState(false);
+const [loadScene, setLoadScene] = useState(false);
+
+useEffect(() => {
+  if (!enabled || !root.current) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setLoadScene(true);
+        observer.disconnect();
+      }
+    },
+    {
+      rootMargin: '1200px 0px',
+    }
+  );
+
+  observer.observe(root.current);
+
+  return () => observer.disconnect();
+}, [enabled]);
   useEffect(() => {
-    if (process.env.NODE_ENV !== 'development' || !['localhost','127.0.0.1'].includes(window.location.hostname) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const isLocal =
+  process.env.NODE_ENV === 'development' &&
+  ['localhost', '127.0.0.1'].includes(
+    window.location.hostname
+  );
+
+const isPreview =
+  process.env.NEXT_PUBLIC_SPACE_PREVIEW === '1' &&
+  window.location.hostname.endsWith('.vercel.app');
+
+if (
+  (!isLocal && !isPreview) ||
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+) return;
     setEnabled(true);
   }, []);
   useEffect(() => {
@@ -177,7 +211,18 @@ export default function ImmersiveSpaceLocal() {
   if (!enabled) return <section id="wd-quote" className={styles.static}>{testimonial}</section>;
   return <section id="wd-quote" ref={root} className={styles.section}>
     <div className={styles.stage}>
-      <iframe ref={frame} src={`${SCENE_PATH}?SKIP_ANIMATION=1&fnSpace=2`} title="Local space animation research preview" className={`${styles.frame} ${ready?styles.visible:''}`} tabIndex={-1} aria-hidden="true" />
+      {loadScene && (
+  <iframe
+    ref={frame}
+    src={`${SCENE_PATH}?SKIP_ANIMATION=1&fnSpace=2`}
+    title="FirstNotch immersive space experience"
+    className={`${styles.frame} ${
+      ready ? styles.visible : ''
+    }`}
+    tabIndex={-1}
+    aria-hidden="true"
+  />
+)}
       <div ref={text} className={styles.copy}>{testimonial}</div>
     </div>
   </section>;
