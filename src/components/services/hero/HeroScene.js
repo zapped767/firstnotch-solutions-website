@@ -41,7 +41,7 @@ export class HeroScene {
     this.quality = {
       ao: !mobile,
       shadows: true,
-      dprCap: mobile ? 1.5 : 1.75,
+     dprCap: mobile ? 1.0 : 1.25,
       bodies: mobile ? 26 : 52,
       ...quality,
     };

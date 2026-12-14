@@ -67,7 +67,7 @@ export function attachReelSurface(
     return () => {};
   }
   renderer.setClearColor(0x000000,0);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.35));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.0));
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden','true');
   canvas.style.cssText = 'position:absolute;left:-16%;top:-16%;width:132%;height:132%;display:block;pointer-events:none;z-index:2;';
