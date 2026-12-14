@@ -1,0 +1,413 @@
+.section {
+  position: relative;
+  overflow: hidden;
+
+  background: #FFFFFF;
+  color: #17191C;
+
+  padding: 100px 5.2vw 120px;
+}
+
+.container {
+  max-width: 1420px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 30px;
+  margin-bottom: 65px;
+}
+
+.headingMask {
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+
+.heading {
+  margin: 0;
+
+  font-size: clamp(48px, 7vw, 110px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.heading span {
+  display: block;
+  padding-left: 8vw;
+}
+
+/* ==========================================
+   SEE ALL SERVICES
+========================================== */
+
+.allServices {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 14px;
+  padding: 15px 0;
+
+  color: #17191C;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  border-bottom: 1px solid #17191C;
+
+  transition: color 350ms ease;
+}
+
+.allServices svg {
+  width: 19px;
+  height: 19px;
+
+  transition: transform 350ms ease;
+}
+
+.allServices:hover {
+  color: #B12025;
+  border-color: #B12025;
+}
+
+.allServices:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   FULL-WIDTH SERVICE ROWS
+========================================== */
+
+.services {
+  border-bottom:
+    1px solid rgba(23, 25, 28, 0.18);
+}
+
+.service {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+
+  overflow: hidden;
+
+  color: #17191C;
+
+  border-top:
+    1px solid rgba(23, 25, 28, 0.18);
+
+  text-decoration: none;
+
+  transition: background 550ms ease;
+}
+
+/* RED DRAWING LINE */
+
+.service::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: #B12025;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition:
+    transform 750ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.content {
+  position: relative;
+  z-index: 2;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 0.65fr)
+    48px;
+
+  align-items: center;
+
+  gap: 35px;
+
+  min-height: 180px;
+
+  padding: 36px 16px 36px 0;
+}
+
+.title {
+  margin: 0;
+
+  font-size: clamp(32px, 4.5vw, 72px);
+  font-weight: 500;
+
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+
+  transition:
+    color 400ms ease,
+    transform 650ms cubic-bezier(.2,.8,.2,1);
+}
+
+.description {
+  margin: 0;
+
+  max-width: 300px;
+
+  font-size: clamp(14px, 1.25vw, 20px);
+  line-height: 1.55;
+
+  color: #17191C;
+
+  transition:
+    transform 650ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* SIMPLE BLACK ARROW */
+
+.arrow {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: #17191C;
+
+  transition:
+    transform 550ms cubic-bezier(.2,.8,.2,1);
+}
+
+.arrow svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   RED RIBBON REVEAL
+========================================== */
+
+.ribbon {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 75%;
+  height: 100%;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  transition: opacity 450ms ease;
+}
+
+.ribbon path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+
+  transition:
+    stroke-dashoffset 1.2s
+    cubic-bezier(.22,1,.36,1);
+}
+
+/* ==========================================
+   HOVER ANIMATIONS
+========================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .service:hover {
+    background: #FFF4F4;
+  }
+
+  .service:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service:hover .title {
+    color: #B12025;
+    transform: translateX(20px);
+  }
+
+  .service:hover .description {
+    transform: translateX(6px);
+  }
+
+  .service:hover .arrow {
+    transform: translateX(8px);
+  }
+
+  .service:hover .ribbon {
+    opacity: 0.15;
+  }
+
+  .service:hover .ribbon path {
+    stroke-dashoffset: 0;
+  }
+
+}
+
+.service:focus-visible {
+  outline: 2px solid #B12025;
+  outline-offset: -2px;
+
+  background: #FFF4F4;
+}
+
+.service:focus-visible .title {
+  color: #B12025;
+}
+
+.service:focus-visible .ribbon {
+  opacity: 0.15;
+}
+
+.service:focus-visible .ribbon path {
+  stroke-dashoffset: 0;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+
+  .section {
+    padding: 70px 30px;
+  }
+
+  .header {
+    margin-bottom: 35px;
+  }
+
+  .heading {
+    font-size: clamp(40px, 7.5vw, 80px);
+  }
+
+  .content {
+    min-height: 145px;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: clamp(29px, 4.3vw, 48px);
+  }
+
+  .arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+
+  .section {
+    padding: 55px 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .heading {
+    font-size: clamp(36px, 9vw, 60px);
+  }
+
+  .heading span {
+    padding-left: 0;
+  }
+
+  .allServices {
+    font-size: 12px;
+  }
+
+  .content {
+    grid-template-columns:
+      minmax(0, 1fr) 30px;
+
+    min-height: 0;
+
+    padding: 26px 4px 26px 0;
+
+    gap: 10px;
+  }
+
+  .title {
+    grid-column: 1;
+    grid-row: 1;
+
+    font-size: clamp(25px, 6.5vw, 38px);
+  }
+
+  .description {
+    grid-column: 1;
+    grid-row: 2;
+
+    font-size: 13px;
+  }
+
+  .arrow {
+    grid-column: 2;
+    grid-row: 1 / 3;
+
+    width: 27px;
+    height: 27px;
+  }
+
+  .ribbon {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .service,
+  .service::before,
+  .title,
+  .description,
+  .arrow,
+  .ribbon,
+  .ribbon path,
+  .allServices svg {
+    transition: none;
+  }
+
+}

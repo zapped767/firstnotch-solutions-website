@@ -1,0 +1,87 @@
+.section { background:#fff; color:#17191c; padding:clamp(76px,9vw,150px) clamp(20px,5.2vw,90px); scroll-margin-top:100px; }
+.header { max-width:1600px; margin:0 auto clamp(40px,6vw,95px); }
+.eyebrow { color:#b12025; font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; margin:0 0 clamp(24px,4vw,55px); display:flex; align-items:center; gap:12px; }
+.eyebrow::before { content:""; width:7px; height:7px; background:#b12025; }
+.heading { font-size:clamp(42px,7.4vw,120px); font-weight:500; letter-spacing:-.067em; line-height:1.06; margin:0; }
+.heading span { display:inline-block; margin-left:15%; }
+.intro { margin:clamp(22px,3vw,42px) 0 0 auto; max-width:550px; font-size:clamp(16px,1.7vw,25px); line-height:1.55; letter-spacing:-.025em; }
+.desktop { max-width:1600px; margin:auto; }
+.stage { position:relative; isolation:isolate; overflow:hidden; border-radius:18px; background:radial-gradient(ellipse at 70% 38%,#38181b 0%,#1c171b 40%,#111215 78%); color:#fff; height:min(740px,calc(100svh - 112px)); min-height:510px; display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.35fr); grid-template-rows:minmax(0,1fr) auto; }
+.scene { grid-column:2; grid-row:1; position:relative; min-width:0; min-height:0; perspective:1000px; overflow:hidden; isolation:isolate; }
+.portal { position:absolute; inset:8% 4%; border:1px solid #ffffff13; border-radius:18px; background:repeating-linear-gradient(90deg,transparent 0,transparent 79px,#ffffff04 80px),repeating-linear-gradient(0deg,transparent 0,transparent 79px,#ffffff04 80px); }
+.plane { position:absolute; inset:4% 3% 4% 0; display:grid; place-items:center; transform-origin:50% 50%; will-change:transform,opacity; pointer-events:none; }
+.art { display:block; width:100%; height:100%; max-height:100%; overflow:visible; font-family:inherit; }
+.copyStack { position:relative; grid-row:1; grid-column:1; margin:0 0 0 clamp(32px,4.4vw,76px); align-self:stretch; z-index:2; }
+.copy { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:20px; }
+.kicker { color:#f17b7e; font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; margin:0; }
+.copy h3,.mobileCopy h3 { margin:0; font-size:clamp(34px,4.6vw,74px); font-weight:500; letter-spacing:-.058em; line-height:1.06; text-wrap:balance; }
+.copy p:last-child,.mobileCopy p:last-child { margin:0; font-size:clamp(15px,1.2vw,19px); color:#e3e1e2; line-height:1.65; max-width:430px; }
+.navigation { grid-column:1/-1; grid-row:2; padding:0 clamp(24px,4.4vw,76px) 26px; position:relative; z-index:3; }
+.progress { height:1px; width:100%; background:#ffffff31; }
+.progress i { display:block; height:100%; width:100%; background:#e04a4f; transform-origin:left; }
+.steps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+.steps button { appearance:none; border:0; background:transparent; color:#b7b5b9; text-align:left; cursor:pointer; min-width:0; padding:18px 0 5px; font:inherit; font-weight:500; font-size:clamp(10px,1vw,13px); letter-spacing:.08em; transition:color .25s; display:flex; align-items:center; gap:10px; }
+.steps button small { color:#b7b5b9; font-size:10px; font-variant-numeric:tabular-nums; }
+.steps button:hover,.steps button.selected { color:#fff; }
+.steps button.selected small { color:#f17b7e; }
+.steps button:focus-visible { outline:2px solid #f17b7e; outline-offset:4px; }
+.mobile { display:none; max-width:1600px; margin:auto; background:radial-gradient(ellipse at 65% 20%,#38181b,#17191c 66%); color:#fff; border-radius:15px; overflow:hidden; }
+.track { display:flex; position:relative; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }
+.track::-webkit-scrollbar { display:none; }
+.slide { flex:0 0 100%; min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; }
+.mobileArt { aspect-ratio:740/500; padding:5px 10px 0; }
+.mobileCopy { padding:8px clamp(22px,5vw,48px) 34px; display:flex; flex-direction:column; gap:12px; }
+.mobileCopy h3 { font-size:clamp(30px,6vw,55px); }
+.scan { animation:scan 3.6s ease-in-out infinite alternate; }
+@keyframes scan { from{transform:translateY(-115px)} to{transform:translateY(115px)} }
+@media (max-width:1023px),(max-height:659px),(prefers-reduced-motion:reduce) { .desktop{display:none} .mobile{display:block} .navigation{padding:0 20px 20px} .steps button{justify-content:center;gap:4px;font-size:10px;letter-spacing:0; padding-top:15px} .steps button small{display:none} .mobile .progress i{transition:transform .3s} }
+@media (max-width:600px) { .section{padding:65px 20px} .heading{font-size:clamp(34px,9vw,54px)} .heading span{margin-left:0} .intro{font-size:16px} .mobileCopy{min-height:205px} }
+@media (prefers-reduced-motion:reduce) { .scan{animation:none} .steps button,.mobile .progress i{transition:none} }
+/* ==========================================
+   SECTION 05 — CINEMATIC BACKGROUND RIBBON
+========================================== */
+
+.header {
+  position: relative;
+  isolation: isolate;
+}
+
+.journeyRibbon {
+  position: absolute;
+
+  top: -30px;
+  left: 50%;
+
+  width: calc(100% + 2 * clamp(20px, 5.2vw, 90px));
+  height: calc(100% + 240px);
+
+  transform: translateX(-50%);
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+.journeyRibbon path {
+  stroke-width: 24px;
+}
+
+/* Keep cinematic stage above ribbon */
+
+.desktop,
+.mobile {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .journeyRibbon {
+    width: calc(100% + 40px);
+    height: calc(100% + 140px);
+  }
+
+  .journeyRibbon path {
+    stroke-width: 12px;
+  }
+}

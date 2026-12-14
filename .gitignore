@@ -5,3 +5,5 @@ out/
 .env*
 .DS_Store
 .env.local
+# Private local space research assets (not for deployment)
+/.firstnotch-space-local/

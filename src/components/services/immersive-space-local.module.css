@@ -1,0 +1,52 @@
+.section{position:relative;height:1000vh;background:#fff;color:#17191c}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#fff}
+.frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.visible{opacity:1}
+.copy{position:absolute;z-index:1;left:clamp(24px,5vw,90px);top:50%;translate:0 -50%;width:min(43%,660px);pointer-events:none}
+.eyebrow,.credit{font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#B12025}
+.quote{font-size:clamp(25px,3.1vw,56px);font-weight:600;line-height:1.17;letter-spacing:-.05em;margin:20px 0 26px}
+.status{position:absolute;right:5%;bottom:5%;max-width:45%;font-size:12px;color:#666}
+.static{padding:clamp(35px,8vw,130px);background:white;color:#17191c}
+.static .quote{max-width:1100px}
+@media (max-width: 812px) {
+  .section {
+    height: 700vh;
+  }
+
+  .copy {
+    top: calc(12% - 40px);
+    translate: 0 0;
+    left: 24px;
+    width: calc(100% - 48px);
+    background: #ffffffed;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .quote {
+    font-size: clamp(20px, 5.2vw, 32px);
+    margin: 10px 0;
+  }
+
+  .status {
+    max-width: 80%;
+    right: 10%;
+  }
+}
+.sceneWrap,
+.viewport,
+.iframeWrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.sceneWrap::after,
+.viewport::after,
+.iframeWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(177, 32, 37, 0.28); /* FirstNotch red #B12025 */
+  mix-blend-mode: multiply;
+}

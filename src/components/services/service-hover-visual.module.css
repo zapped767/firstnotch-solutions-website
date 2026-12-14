@@ -1,0 +1,51 @@
+/* Decorative hover-only artwork. Other page animations are not affected. */
+.visual { display: none; }
+@media (min-width: 1180px) and (hover: hover) and (pointer: fine) {
+  .visual {
+    display: block;
+    width: 100%;
+    max-width: 215px;
+    height: 76px;
+    margin-block: -13px;
+    min-width: 0;
+    justify-self: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(9px, 5px, 0) scale(.91);
+    transition: opacity 240ms ease, transform 480ms cubic-bezier(.22,1,.36,1);
+  }
+  .art { display: block; width: 100%; height: 100%; overflow: visible; }
+  :global(li:hover) > .visual,
+  :global(li:focus-within) > .visual { opacity: 1; transform: none; }
+  .enter,.float,.fan,.scan,.needle,.search,.launch { transform-box: fill-box; transform-origin: center; }
+  :global(li:hover) > .visual .enter,
+  :global(li:focus-within) > .visual .enter { animation: enter 650ms cubic-bezier(.22,1,.36,1) both; }
+  :global(li:hover) > .visual .float,
+  :global(li:focus-within) > .visual .float { animation: drift 2.8s ease-in-out 140ms infinite; }
+  :global(li:hover) > .visual .fan,
+  :global(li:focus-within) > .visual .fan { animation: fan 2.8s ease-in-out infinite; }
+  :global(li:hover) > .visual .draw,
+  :global(li:focus-within) > .visual .draw { stroke-dasharray: 1; animation: draw 1.15s cubic-bezier(.2,.65,.3,1) both; }
+  :global(li:hover) > .visual .scan,
+  :global(li:focus-within) > .visual .scan { animation: scan 1.8s ease-in-out infinite; }
+  :global(li:hover) > .visual .needle,
+  :global(li:focus-within) > .visual .needle { transform-origin: 0 100%; animation: needle 1.1s cubic-bezier(.2,.85,.3,1) both; }
+  :global(li:hover) > .visual .search,
+  :global(li:focus-within) > .visual .search { animation: search 2.7s ease-in-out infinite; }
+  :global(li:hover) > .visual .caret,
+  :global(li:focus-within) > .visual .caret { animation: caret 1.1s step-end infinite; }
+  :global(li:hover) > .visual .launch,
+  :global(li:focus-within) > .visual .launch { animation: launch .85s cubic-bezier(.15,.85,.28,1.16) both; }
+}
+@keyframes enter { from { opacity: .1; transform: translateY(8px) rotate(-4deg) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes fan { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-3px); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes scan { 0%,100% { transform: translateY(0); opacity:.3; } 50% { transform: translateY(50px); opacity:.9; } }
+@keyframes needle { from { transform: rotate(-70deg); } to { transform: rotate(0); } }
+@keyframes search { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-8px,-5px); } }
+@keyframes caret { 0%,100% { opacity:1; } 50% { opacity:0; } }
+@keyframes launch { from { opacity:0; transform: translate(-12px,15px) scale(.65); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) {
+  .visual, .visual * { animation: none !important; transition: none !important; }
+}
