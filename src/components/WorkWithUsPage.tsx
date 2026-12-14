@@ -461,11 +461,9 @@ const quizQuestions: {
   },
 ];
 
-const mailto = (title?: string) =>
-  `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(
-    title
-      ? `Application – ${title}`
-      : 'General CV – FirstNotch'
+const gmailCompose = (title?: string) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CAREERS_EMAIL)}&su=${encodeURIComponent(
+    title ? `Application – ${title}` : 'General CV – FirstNotch'
   )}`;
 
 // ======================================================
@@ -991,7 +989,7 @@ export default function WorkWithUsPage() {
       setCopied(true);
     } catch {
       setCopied(false);
-      window.location.href = mailto();
+      window.location.href = gmailCompose();
     }
   }
 
@@ -1479,7 +1477,7 @@ export default function WorkWithUsPage() {
             </div>
 
             <a
-              href={mailto()}
+              target="_blank" rel="noopener noreferrer" href={gmailCompose()}
               className="inline-flex items-center gap-2 rounded-full bg-[#B12025] px-6 py-4 text-[12px] font-semibold text-white"
             >
               Send a general CV
@@ -1845,7 +1843,7 @@ export default function WorkWithUsPage() {
                       </button>
 
                       <a
-                        href={mailto()}
+                        target="_blank" rel="noopener noreferrer" href={gmailCompose()}
                         className="inline-flex items-center gap-2 rounded-full border border-white/35 px-5 py-3 text-[12px] font-semibold text-white"
                       >
                         Open email
@@ -1987,7 +1985,7 @@ export default function WorkWithUsPage() {
               </p>
 
               <a
-                href={mailto()}
+                target="_blank" rel="noopener noreferrer" href={gmailCompose()}
                 className="mt-2 block break-all text-[14px] text-[#B12025] underline"
               >
                 {CAREERS_EMAIL}
@@ -2030,7 +2028,7 @@ export default function WorkWithUsPage() {
 
           <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-[#B12025]/15 pt-8">
             <a
-              href={mailto()}
+              target="_blank" rel="noopener noreferrer" href={gmailCompose()}
               className="inline-flex items-center gap-2 rounded-full bg-[#B12025] px-6 py-4 text-[12px] font-semibold text-white"
             >
               Send your CV
@@ -2098,8 +2096,8 @@ export default function WorkWithUsPage() {
               {selectedRole.sections.map(section => <section key={section.heading} className="mt-7 border-t border-black/10 pt-6"><h3 className="text-[19px] font-semibold tracking-tight">{section.heading}</h3><ul className="mt-4 space-y-3">{section.items.map(item => <li key={item} className="flex gap-3 text-[13px] leading-6 text-[#17191C]/80"><CheckCircle2 size={16} className="mt-1 shrink-0 text-[#B12025]"/><span>{item}</span></li>)}</ul></section>)}
             </div>
             <footer className="shrink-0 border-t border-black/10 bg-white px-6 py-4 sm:px-9">
-              <a href={mailto(selectedRole.title)} className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#B12025] px-6 text-[13px] font-semibold text-white hover:bg-[#94191e]">Apply by email <ArrowUpRight size={17}/></a>
-              <p className="mt-2 text-center text-[11px] leading-5 text-[#17191C]/65">Your email app will open. Attach your CV before sending.</p>
+              <a target="_blank" rel="noopener noreferrer" href={gmailCompose(selectedRole.title)} className="flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#B12025] px-6 text-[13px] font-semibold text-white hover:bg-[#94191e]">Apply by email <ArrowUpRight size={17}/></a>
+              <p className="mt-2 text-center text-[11px] leading-5 text-[#17191C]/65">Gmail will open in a new tab. Attach your CV before sending.</p>
             </footer>
           </aside>
         </div>
