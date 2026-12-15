@@ -28,7 +28,12 @@ const isPreview =
   process.env.VERCEL_GIT_COMMIT_REF === 'web-dev-preview' &&
   process.env.NEXT_PUBLIC_SPACE_PREVIEW === '1';
 
-if (!isLocal && !isPreview) {
+const isProduction =
+  process.env.VERCEL_ENV === 'production' &&
+  process.env.VERCEL_GIT_COMMIT_REF === 'main' &&
+  process.env.NEXT_PUBLIC_SPACE_PRODUCTION === '1';
+
+if (!isLocal && !isPreview && !isProduction) {
   return new Response('Not found', { status: 404 });
 }
   const { asset = [] } = await params;

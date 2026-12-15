@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 type Feature = Readonly<{ title: string; text: string; tag: string }>;
 type Props = { features: readonly Feature[]; videoSrc?: string };
 
-export default function ImmersiveRibbon({ features, videoSrc = "https://res.cloudinary.com/firstnotchsolutions/video/upload/v1796993098/1350205-hd_1920_1080_30fps_1.mp4" }: Props) {
+export default function ImmersiveRibbon({ features, videoSrc = "https://res.cloudinary.com/firstnotchsolutions/video/upload/c_limit,w_1280/q_auto:good/v1796993098/1350205-hd_1920_1080_30fps_1.mp4" }: Props) {
   const root = useRef<HTMLElement>(null);
   const intro = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);

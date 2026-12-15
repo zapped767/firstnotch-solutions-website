@@ -17008,9 +17008,9 @@ class Settings {
     DATA_FLOAT_TYPE = null;
     USE_FLOAT_PACKING = !1;
     USE_WEBGL2 = !0;
-    DPR = Math.min(1.5, browser$1.devicePixelRatio) || 1;
+   DPR = Math.min(1.0, browser$1.devicePixelRatio) || 1;
     USE_PIXEL_LIMIT = !0;
-    MAX_PIXEL_COUNT = 2560 * 1440;
+   MAX_PIXEL_COUNT = 1920 * 1080;
     MOBILE_WIDTH = 812;
     IS_SMALL_SCREEN = Math.min(window.screen.width, window.screen.height) <= 820;
     JUMP_SECTION = "";
@@ -23902,7 +23902,43 @@ class GoalTunnelAstronauts {
             transparent: !0
         });
         r ? (u.blending = CustomBlending, u.blendEquation = AddEquation, u.blendSrc = OneFactor, u.blendDst = OneFactor, u.depthTest = !1, u.side = DoubleSide) : (u.blending = NoBlending, u.side = DoubleSide), u.defines.BONE_COUNT = this.BONE_COUNT, u.defines.IS_BLACK = !0, u.defines.IS_CLONE = r, u.name = "blackTunnelMaterial", l && taskManager.add(l), u && taskManager.add(u);
-        const f = new Mesh(n, this.blackTunnelMaterial);
+        // FIRSTNOTCH FULL RED ASTRONAUT TEST
+if (
+    !r &&
+    ["wearpack", "helmet", "glove_shoes"].includes(e)
+) {
+    const redSuitShader = `
+        float fnBrightness = dot(
+            gl_FragColor.rgb,
+            vec3(0.299, 0.587, 0.114)
+        );
+
+        vec3 fnSuitRed = vec3(
+            0.694118,
+            0.125490,
+            0.145098
+        );
+
+        gl_FragColor.rgb =
+            fnSuitRed * fnBrightness * 1.35;
+    `;
+
+    for (const material of [l, u]) {
+        if (!material) continue;
+
+        const shader = material.fragmentShader;
+        const end = shader.lastIndexOf("}");
+
+        material.fragmentShader =
+            shader.slice(0, end) +
+            redSuitShader +
+            shader.slice(end);
+
+        material.needsUpdate = true;
+    }
+}
+
+const f = new Mesh(n, this.blackTunnelMaterial);
         r ? f.renderOrder = 1e3 : (f.onBeforeRender = this._onBeforeRender.bind(this), f.onAfterRender = this._onAfterRender.bind(this)), f.renderOrder = e == "card" ? 100 : 0, f.frustumCulled = !1, this.container.add(f), r ? (f.material = u, this.cloneMeshes[e] = f) : (this.meshes[e] = f, this.materials[e] = {
             white: l,
             black: u

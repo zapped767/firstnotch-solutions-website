@@ -53,8 +53,15 @@ const isPreview =
   process.env.NEXT_PUBLIC_SPACE_PREVIEW === '1' &&
   window.location.hostname.endsWith('.vercel.app');
 
+const isProduction =
+  process.env.NEXT_PUBLIC_SPACE_PRODUCTION === '1' &&
+  [
+    'www.firstnotch-solutions.com',
+    'firstnotch-solutions.com',
+  ].includes(window.location.hostname);
+
 if (
-  (!isLocal && !isPreview) ||
+  (!isLocal && !isPreview && !isProduction) ||
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 ) return;
     setEnabled(true);

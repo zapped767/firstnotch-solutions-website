@@ -7,7 +7,7 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import ImmersiveHero from '@/components/services/ImmersiveHero';
+import WebCosmosHero from '@/components/services/WebCosmosHero';
 import ImmersiveRibbon from '@/components/services/ImmersiveRibbon';
 import ImmersiveResponsive from '@/components/services/ImmersiveResponsive';
 import ImmersiveEditor from '@/components/services/ImmersiveEditor';
@@ -803,7 +803,7 @@ mm.add(
 {/* ==============================================
     01 — THREE.JS COSMIC WEB DEVELOPMENT HERO
 ============================================== */}
-<ImmersiveHero />
+<WebCosmosHero />
     
       {/* ==============================================
     02 — WHAT WEB DEVELOPMENT INCLUDES
