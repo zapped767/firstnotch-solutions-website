@@ -8,9 +8,8 @@ import CultureGalleryPage from "@/components/culture/CultureGalleryPage";
 export const metadata: Metadata = {
   title: "Teamwork at FirstNotch | FirstNotch Culture",
   description:
-    "Explore teamwork, collaboration and everyday team moments at FirstNotch Solutions.",
+    "Discover how teamwork drives FirstNotch Solutions in Sri Lanka through collaboration, shared goals, employee engagement and a supportive workplace culture.",
 };
-
 // ======================================================
 // TEAMWORK — CLOUDINARY IMAGES
 // ======================================================

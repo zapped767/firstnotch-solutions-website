@@ -8,7 +8,7 @@ import CultureGalleryPage from "@/components/culture/CultureGalleryPage";
 export const metadata: Metadata = {
   title: "Celebrations | FirstNotch Culture",
   description:
-    "Celebrations, cultural traditions and memorable moments at FirstNotch Solutions.",
+    "Explore celebrations at FirstNotch Solutions, from festive events and cultural traditions to employee milestones that bring our Sri Lankan teams together.",
 };
 
 // ======================================================

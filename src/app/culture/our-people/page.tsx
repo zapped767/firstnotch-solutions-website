@@ -7,9 +7,9 @@ import CultureGalleryPage from "@/components/culture/CultureGalleryPage";
 
 export const metadata: Metadata = {
   title: "Our People | FirstNotch Culture",
-  description: "Meet the people and teams behind FirstNotch Solutions.",
+  description:
+    "Meet the people behind FirstNotch Solutions in Sri Lanka. Discover our talented teams, diverse backgrounds, shared values and people-first workplace culture.",
 };
-
 // ======================================================
 // OUR PEOPLE — 10 CLOUDINARY IMAGES
 // ======================================================
