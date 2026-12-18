@@ -1,6 +1,8 @@
 
 import type { Metadata } from 'next';
 
+import { getSiteUrl, LK_URL } from '@/lib/site-url';
+
 import HomeMotion from '../components/HomeMotion';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
@@ -21,83 +23,133 @@ import {
 // FIRSTNOTCH SOLUTIONS — HOMEPAGE SEO
 // ======================================================
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '');
-
-const seoTitle =
-  'BPO Company in Sri Lanka | Outsourcing by FirstNotch';
-
-const seoDescription =
-  'FirstNotch is a BPO company in Sri Lanka. We handle customer support, back office and IT services for businesses here and overseas. Book a free discovery call.';
+const SITE_NAME = 'FirstNotch Solutions';
 
 // ======================================================
-// NEXT.JS METADATA
+// DOMAIN-SPECIFIC NEXT.JS METADATA
 // ======================================================
 
-export const metadata: Metadata = {
-  title: {
-    absolute: seoTitle,
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getSiteUrl();
 
-  description: seoDescription,
+  const isSriLanka = siteUrl === LK_URL;
 
-  applicationName: 'FirstNotch Solutions',
+  // ====================================================
+  // DOMAIN-SPECIFIC SEO TITLE
+  // ====================================================
 
-  keywords: [
-    'BPO company in Sri Lanka',
-    'BPO services Sri Lanka',
-    'Outsourcing to Sri Lanka',
-    'Outsourcing company in Sri Lanka',
-    'Customer support outsourcing',
-    'Call center outsourcing Sri Lanka',
-    'Back office outsourcing',
-    'Data entry outsourcing',
-    'Document processing services',
-    'KYC and AML support',
-    'IT services in Sri Lanka',
-    'IT support Sri Lanka',
-    'Web development Sri Lanka',
-    'Offshore outsourcing',
-    'FirstNotch Solutions',
-  ],
+  const seoTitle = isSriLanka
+    ? 'FirstNotch Solutions Sri Lanka | BPO & IT Services'
+    : 'FirstNotch Solutions | BPO & Global Outsourcing Services';
 
-  ...(siteUrl
-    ? {
-        metadataBase: new URL(siteUrl),
+  // ====================================================
+  // DOMAIN-SPECIFIC SEO DESCRIPTION
+  // ====================================================
 
-        alternates: {
-          canonical: '/',
-        },
-      }
-    : {}),
+  const seoDescription = isSriLanka
+    ? 'FirstNotch Solutions is a BPO company in Sri Lanka providing customer support, back office outsourcing, IT services and web development for local businesses.'
+    : 'FirstNotch Solutions provides customer support outsourcing, back office operations and IT services from Sri Lanka to businesses worldwide. Book a free discovery call.';
 
-  robots: {
-    index: true,
-    follow: true,
+  return {
+    metadataBase: new URL(siteUrl),
 
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
+    applicationName: SITE_NAME,
+
+    // ==================================================
+    // TITLE
+    // ==================================================
+
+    title: {
+      absolute: seoTitle,
     },
-  },
 
-  openGraph: {
-    type: 'website',
-    locale: 'en_GB',
-    siteName: 'FirstNotch Solutions',
-    title: seoTitle,
     description: seoDescription,
-    ...(siteUrl ? { url: siteUrl } : {}),
-  },
 
-  twitter: {
-    card: 'summary',
-    title: seoTitle,
-    description: seoDescription,
-  },
-};
+    // ==================================================
+    // SEO KEYWORDS
+    // ==================================================
+
+    keywords: [
+      'FirstNotch Solutions',
+      'FirstNotch Solutions Sri Lanka',
+      'FirstNotchSolutions',
+      'BPO company in Sri Lanka',
+      'BPO services Sri Lanka',
+      'Outsourcing to Sri Lanka',
+      'Outsourcing company in Sri Lanka',
+      'Customer support outsourcing',
+      'Call center outsourcing Sri Lanka',
+      'Back office outsourcing',
+      'Data entry outsourcing',
+      'Document processing services',
+      'KYC and AML support',
+      'IT services in Sri Lanka',
+      'IT support Sri Lanka',
+      'Web development Sri Lanka',
+      'Offshore outsourcing',
+    ],
+
+    // ==================================================
+    // DOMAIN-SPECIFIC CANONICAL URL
+    // ==================================================
+
+    alternates: {
+      canonical: `${siteUrl}/`,
+    },
+
+    // ==================================================
+    // SEARCH ENGINE CRAWLING
+    // ==================================================
+
+    robots: {
+      index: true,
+
+      follow: true,
+
+      googleBot: {
+        index: true,
+
+        follow: true,
+
+        'max-image-preview': 'large',
+
+        'max-snippet': -1,
+
+        'max-video-preview': -1,
+      },
+    },
+
+    // ==================================================
+    // OPEN GRAPH
+    // ==================================================
+
+    openGraph: {
+      type: 'website',
+
+      locale: 'en_GB',
+
+      siteName: SITE_NAME,
+
+      title: seoTitle,
+
+      description: seoDescription,
+
+      url: `${siteUrl}/`,
+    },
+
+    // ==================================================
+    // X / TWITTER
+    // ==================================================
+
+    twitter: {
+      card: 'summary',
+
+      title: seoTitle,
+
+      description: seoDescription,
+    },
+  };
+}
 
 // ======================================================
 // HOMEPAGE
@@ -106,7 +158,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <HomeMotion>
+
       {/* Skip to Content */}
+
       <a
         href="#main-content"
         className="fixed left-4 top-4 z-[110] -translate-y-24 rounded-full bg-white px-5 py-3 text-sm text-[#17191C] focus:translate-y-0"
@@ -115,6 +169,7 @@ export default function HomePage() {
       </a>
 
       {/* Existing Navbar */}
+
       <Navbar />
 
       <main
@@ -122,43 +177,55 @@ export default function HomePage() {
         tabIndex={-1}
         className="outline-none"
       >
+
         {/* Homepage Hero */}
+
         <Hero />
 
         {/* Statistics */}
+
         <ClientStats />
 
         {/* ORIGINAL WHY OUTSOURCE SECTION */}
+
         <About />
 
         {/* Services */}
+
         <Services />
 
         <QuoteBand index={0} />
 
         {/* Standards */}
+
         <Standards />
 
         <QuoteBand index={1} />
 
         {/* Hiring */}
+
         <Hiring />
 
         <QuoteBand index={2} />
 
         {/* Journey */}
+
         <Journey />
 
         <QuoteBand index={3} />
 
         {/* Results and Industries */}
+
         <ResultsIndustries />
 
         <QuoteBand index={4} />
 
         {/* Contact and Footer */}
+
         <StoryContact />
+
       </main>
+
     </HomeMotion>
   );
 }

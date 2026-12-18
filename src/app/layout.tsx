@@ -1,5 +1,8 @@
+
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+
+import { getSiteUrl, COM_URL } from '@/lib/site-url';
 
 import { Poppins } from 'next/font/google';
 
@@ -33,8 +36,7 @@ const poppins = Poppins({
 // GLOBAL SEO CONFIGURATION
 // ======================================================
 
-const SITE_NAME =
-  'FirstNotch Solutions';
+const SITE_NAME = 'FirstNotch Solutions';
 
 const SITE_TITLE =
   'BPO Company in Sri Lanka | Outsourcing by FirstNotch';
@@ -42,152 +44,142 @@ const SITE_TITLE =
 const SITE_DESCRIPTION =
   'FirstNotch is a BPO company in Sri Lanka. We handle customer support, back office and IT services for businesses here and overseas. Book a free discovery call.';
 
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  'https://www.firstnotch-solutions.com'
-).replace(/\/+$/, '');
+// Primary organization identity
+const SITE_URL = COM_URL;
 
 // ======================================================
-// GLOBAL METADATA
+// DOMAIN-SPECIFIC GLOBAL METADATA
 // ======================================================
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+export async function generateMetadata(): Promise<Metadata> {
+  const currentSiteUrl = await getSiteUrl();
 
-  applicationName: SITE_NAME,
+  return {
+    metadataBase: new URL(currentSiteUrl),
 
-  // ====================================================
-  // BING WEBMASTER TOOLS VERIFICATION
-  // ====================================================
+    applicationName: SITE_NAME,
 
-  verification: {
-    other: {
-      'msvalidate.01':
-        '2B2519FE42C184FB4EBDB8189D2E0742',
+    // ==================================================
+    // BING WEBMASTER TOOLS VERIFICATION
+    // ==================================================
+
+    verification: {
+      other: {
+        'msvalidate.01':
+          '2B2519FE42C184FB4EBDB8189D2E0742',
+      },
     },
-  },
 
-  // ====================================================
-  // TITLE
-  // ====================================================
+    // ==================================================
+    // TITLE
+    // ==================================================
 
-  title: {
-    default: SITE_TITLE,
+    title: {
+      default: SITE_TITLE,
 
-    template:
-      '%s | FirstNotch Solutions',
-  },
-
-  description: SITE_DESCRIPTION,
-
-  keywords: [
-    'BPO company in Sri Lanka',
-    'BPO services Sri Lanka',
-    'Outsourcing services Sri Lanka',
-    'Customer support outsourcing',
-    'Call center outsourcing',
-    'Back office outsourcing',
-    'Data entry services Sri Lanka',
-    'Document processing services',
-    'IT services Sri Lanka',
-    'Web development Sri Lanka',
-    'IT support services',
-    'Offshore outsourcing',
-    'FirstNotch Solutions',
-  ],
-
-  authors: [
-    {
-      name: SITE_NAME,
-      url: SITE_URL,
+      template: '%s | FirstNotch Solutions',
     },
-  ],
 
-  creator: SITE_NAME,
+    description: SITE_DESCRIPTION,
 
-  publisher: SITE_NAME,
+    keywords: [
+      'BPO company in Sri Lanka',
+      'BPO services Sri Lanka',
+      'Outsourcing services Sri Lanka',
+      'Customer support outsourcing',
+      'Call center outsourcing',
+      'Back office outsourcing',
+      'Data entry services Sri Lanka',
+      'Document processing services',
+      'IT services Sri Lanka',
+      'Web development Sri Lanka',
+      'IT support services',
+      'Offshore outsourcing',
+      'FirstNotch Solutions',
+    ],
 
-  category:
-    'Business Process Outsourcing',
+    authors: [
+      {
+        name: SITE_NAME,
+        url: currentSiteUrl,
+      },
+    ],
 
-  // ====================================================
-  // FAVICON
-  // ====================================================
+    creator: SITE_NAME,
 
-  
+    publisher: SITE_NAME,
 
-  // ====================================================
-  // CANONICAL
-  // ====================================================
+    category: 'Business Process Outsourcing',
 
-  alternates: {
-    canonical: '/',
-  },
+    // ==================================================
+    // CANONICAL
+    // ==================================================
+    // Canonical URLs are defined individually on each page.
+    // Do not assign the homepage canonical globally.
 
-  // ====================================================
-  // SEARCH ENGINE CRAWLING
-  // ====================================================
+    // ==================================================
+    // SEARCH ENGINE CRAWLING
+    // ==================================================
 
-  robots: {
-    index: true,
-
-    follow: true,
-
-    googleBot: {
+    robots: {
       index: true,
 
       follow: true,
 
-      'max-image-preview': 'large',
+      googleBot: {
+        index: true,
 
-      'max-snippet': -1,
+        follow: true,
 
-      'max-video-preview': -1,
+        'max-image-preview': 'large',
+
+        'max-snippet': -1,
+
+        'max-video-preview': -1,
+      },
     },
-  },
 
-  // ====================================================
-  // OPEN GRAPH
-  // ====================================================
+    // ==================================================
+    // OPEN GRAPH
+    // ==================================================
 
-  openGraph: {
-    type: 'website',
+    openGraph: {
+      type: 'website',
 
-    locale: 'en_GB',
+      locale: 'en_GB',
 
-    siteName: SITE_NAME,
+      siteName: SITE_NAME,
 
-    title: SITE_TITLE,
+      title: SITE_TITLE,
 
-    description: SITE_DESCRIPTION,
+      description: SITE_DESCRIPTION,
+    },
 
-    url: SITE_URL,
-  },
+    // ==================================================
+    // X / TWITTER
+    // ==================================================
 
-  // ====================================================
-  // X / TWITTER
-  // ====================================================
+    twitter: {
+      card: 'summary',
 
-  twitter: {
-    card: 'summary',
+      title: SITE_TITLE,
 
-    title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+    },
 
-    description: SITE_DESCRIPTION,
-  },
+    // ==================================================
+    // FORMAT DETECTION
+    // ==================================================
 
-  // ====================================================
-  // FORMAT DETECTION
-  // ====================================================
+    formatDetection: {
+      email: false,
 
-  formatDetection: {
-    email: false,
+      address: false,
 
-    address: false,
-
-    telephone: false,
-  },
-};
+      telephone: false,
+    },
+  };
+}
 
 // ======================================================
 // VIEWPORT
@@ -257,41 +249,48 @@ const organizationSchema = {
 };
 
 // ======================================================
-// WEBSITE STRUCTURED DATA
+// DOMAIN-SPECIFIC WEBSITE STRUCTURED DATA
 // ======================================================
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
+function createWebsiteSchema(currentSiteUrl: string) {
+  return {
+    '@context': 'https://schema.org',
 
-  '@type': 'WebSite',
+    '@type': 'WebSite',
 
-  '@id': `${SITE_URL}/#website`,
+    '@id': `${currentSiteUrl}/#website`,
 
-  url: SITE_URL,
+    url: currentSiteUrl,
 
-  name: 'FirstNotch Solutions',
+    name: 'FirstNotch Solutions',
 
-  alternateName: 'FirstNotch',
+    alternateName: 'FirstNotch',
 
-  publisher: {
-    '@id': `${SITE_URL}/#organization`,
-  },
-};
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+  };
+}
 
 // ======================================================
 // ROOT LAYOUT
 // ======================================================
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const currentSiteUrl = await getSiteUrl();
+
+  const websiteSchema =
+    createWebsiteSchema(currentSiteUrl);
+
   return (
     <html lang="en-GB">
 
       <head>
-        {/* CLO​UDINARY CONNECTION OPTIMIZATION */}
+        {/* CLOUDINARY CONNECTION OPTIMIZATION */}
 
         <link
           rel="preconnect"

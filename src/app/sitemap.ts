@@ -1,8 +1,22 @@
 import type { MetadataRoute } from 'next';
+import { headers } from 'next/headers';
 
-const BASE_URL = 'https://www.firstnotch-solutions.com';
+export const dynamic = 'force-dynamic';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+const COM_URL = 'https://www.firstnotch-solutions.com';
+const LK_URL = 'https://www.firstnotchsolutions.lk';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const headersList = await headers();
+
+  const host = headersList.get('host')?.toLowerCase() || '';
+
+  const BASE_URL =
+    host === 'www.firstnotchsolutions.lk' ||
+    host === 'firstnotchsolutions.lk'
+      ? LK_URL
+      : COM_URL;
+
   const routes = [
     // HOME
     '/',
